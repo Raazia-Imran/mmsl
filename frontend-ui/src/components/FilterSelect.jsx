@@ -12,7 +12,7 @@ export default function FilterSelect({ label, value, options, onChange }) {
   useEffect(() => {
     if (!open) return;
     const current = list.current.querySelector('[aria-selected="true"]');
-    current?.focus();
+    (current || list.current)?.focus();
     function dismiss(event) {
       if (!root.current?.contains(event.target)) setOpen(false);
     }
@@ -92,6 +92,7 @@ export default function FilterSelect({ label, value, options, onChange }) {
           id={id}
           className="filter-options"
           role="listbox"
+          tabIndex={-1}
           aria-label={label}
           onKeyDown={handleKey}
         >

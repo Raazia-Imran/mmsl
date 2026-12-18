@@ -1,6 +1,6 @@
 export const authorLine = (paper) => paper.authorList?.length ? paper.authorList.join(", ") : paper.authors || "";
-export const publicationTypes = (data) => [...new Set(data.map((paper) => paper.publicationType).filter(Boolean))].sort();
-export const researchTopics = (data) => [...new Set(data.flatMap((paper) => paper.topics || []).filter(Boolean))].sort();
+export const publicationTypes = (data) => [...new Set(data.map((paper) => paper.publicationType).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+export const researchTopics = (data) => [...new Set(data.flatMap((paper) => paper.topics || []).filter(Boolean))].sort((a, b) => a.localeCompare(b));
 export function filterPublications(data, { query = "", year = "all", topic = "all", type = "all", sort = "newest" } = {}) {
   const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   return data.filter((paper) => {

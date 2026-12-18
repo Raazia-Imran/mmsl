@@ -166,6 +166,7 @@ export const schemaTypes = [
       text("phoneDial", "Dialable number (international format)", { validation: (Rule) => Rule.regex(/^\+?[0-9]+$/) }),
       text("phoneLabel", "Phone label"),
       defineField({ name: "publicationsRevision", type: "number", hidden: true, readOnly: true }),
+      defineField({ name: "phoneExtensionRevision", type: "number", hidden: true, readOnly: true }),
       text("phoneExtension", "Telephone extension", { validation: (Rule) => Rule.regex(/^[0-9]*$/) }),
       text("contactFormAccessKey", "Web3Forms public access key", { description: "Public form identifier linked to the receiving inbox. Leave empty to disable the form.", validation: (Rule) => Rule.regex(/^[0-9a-f-]*$/i) }),
       defineField({name: "contentRevision", type: "number", hidden: true, readOnly: true}),

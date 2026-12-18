@@ -83,7 +83,7 @@ em {
   font-style: italic;
 }
 p {
-  font-size: 15px;
+  font-size: 1rem;
   line-height: 1.8;
   color: var(--muted);
 }
@@ -119,7 +119,7 @@ button:disabled {
   padding: 0 5.5vw;
   background: var(--navy);
   color: #d1d3e4;
-  font-size: 9px;
+  font-size: 1rem;
   letter-spacing: 0.09em;
 }
 .affiliation > span:last-child {
@@ -189,7 +189,7 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: 23px;
-  font-size: 11px;
+  font-size: 1rem;
   font-weight: 500;
 }
 .nav > a {
@@ -254,7 +254,7 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: 9px;
-  font-size: 9px;
+  font-size: 1rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   font-weight: 600;
@@ -277,7 +277,7 @@ button:disabled {
   color: var(--blue);
 }
 .hero-lab {
-  font-size: 14px;
+  font-size: 1rem;
   letter-spacing: -0.02em;
   font-weight: 600;
   color: var(--ink);
@@ -285,7 +285,7 @@ button:disabled {
 }
 .hero-description {
   max-width: 430px;
-  font-size: 14px;
+  font-size: 1rem;
   margin-bottom: 25px;
 }
 .hero-actions {
@@ -303,7 +303,7 @@ button:disabled {
   padding: 15px 23px;
   border: 0;
   border-radius: 100px;
-  font-size: 11px;
+  font-size: 1rem;
   font-weight: 600;
   transition:
     transform 0.25s,
@@ -324,7 +324,7 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: 16px;
-  font-size: 11px;
+  font-size: 1rem;
 }
 .hero-secondary svg {
   transition: transform 0.3s;
@@ -337,7 +337,7 @@ button:disabled {
   align-items: center;
   gap: 15px;
   margin-top: 38px;
-  font-size: 9px;
+  font-size: 1rem;
   line-height: 1.7;
   color: var(--muted);
 }
@@ -347,7 +347,7 @@ button:disabled {
   object-fit: contain;
 }
 .hero-affiliation strong {
-  font-size: 10px;
+  font-size: 1rem;
   color: var(--ink);
   font-weight: 500;
 }
@@ -379,7 +379,7 @@ button:disabled {
   position: absolute;
   top: 30px;
   left: 28px;
-  font-size: 8px;
+  font-size: 1rem;
   letter-spacing: 0.16em;
   color: #d3d5eb;
   display: flex;
@@ -400,7 +400,7 @@ button:disabled {
   background: #ffffff0b;
   backdrop-filter: blur(12px);
   color: white;
-  font-size: 16px;
+  font-size: 1rem;
   letter-spacing: -0.03em;
 }
 .hero-glass svg {
@@ -410,7 +410,7 @@ button:disabled {
 .hero-glass small {
   display: block;
   color: #b6bbd6;
-  font-size: 10px;
+  font-size: 1rem;
   margin-top: 7px;
   letter-spacing: 0;
 }
@@ -418,7 +418,7 @@ button:disabled {
   position: absolute;
   bottom: 30px;
   left: 32px;
-  font-size: 7px;
+  font-size: 1rem;
   letter-spacing: 0.2em;
   color: #b0b6ce;
 }
@@ -447,7 +447,7 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: 25px;
-  font-size: 7px;
+  font-size: 1rem;
   letter-spacing: 0.14em;
   color: var(--muted);
 }
@@ -462,7 +462,7 @@ button:disabled {
   gap: 15px;
   padding: 23px 5.5vw;
   border-block: 1px solid var(--line);
-  font-size: 10px;
+  font-size: 1rem;
   letter-spacing: 0.06em;
   color: var(--muted);
 }
@@ -490,7 +490,7 @@ button:disabled {
   max-width: 760px;
 }
 .section-heading p {
-  font-size: 13px;
+  font-size: 1rem;
   max-width: 530px;
   margin: 18px 0 0;
 }
@@ -499,7 +499,7 @@ button:disabled {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  font-size: 11px;
+  font-size: 1rem;
   font-weight: 600;
   padding: 10px 0;
   background: none;
@@ -533,7 +533,7 @@ button:disabled {
   letter-spacing: -0.02em;
 }
 .intro-copy p {
-  font-size: 14px;
+  font-size: 1rem;
 }
 .scale-section {
   display: grid;
@@ -602,7 +602,7 @@ button:disabled {
 .scale-power small {
   display: block;
   letter-spacing: 0.06em;
-  font-size: 9px;
+  font-size: 1rem;
   color: #aeb6d6;
   margin-top: 4px;
 }
@@ -610,7 +610,7 @@ button:disabled {
   position: absolute;
   left: 25px;
   bottom: 20px;
-  font-size: 8px;
+  font-size: 1rem;
   color: #939dbc;
 }
 .scale-tabs {
@@ -629,7 +629,7 @@ button:disabled {
   color: #b7bed8;
   border: 1px solid #ffffff20;
   border-radius: 8px;
-  font-size: 10px;
+  font-size: 1rem;
 }
 .scale-tabs button[aria-pressed="true"] {
   background: var(--orange);
@@ -637,7 +637,7 @@ button:disabled {
   color: var(--navy);
 }
 .scale-tabs button span {
-  font-size: 8px;
+  font-size: 1rem;
   opacity: 0.7;
 }
 .scale-chapter {
@@ -663,7 +663,7 @@ button:disabled {
 }
 .scale-chapter > .eyebrow {
   color: #a2aad1;
-  font-size: 8px;
+  font-size: 1rem;
 }
 .scale-chapter h3 {
   font-size: 37px;
@@ -672,7 +672,7 @@ button:disabled {
 }
 .scale-chapter p {
   color: #a5adc9;
-  font-size: 14px;
+  font-size: 1rem;
   max-width: 380px;
 }
 .chapter-rule {
@@ -718,13 +718,13 @@ button:disabled {
   border-color: transparent;
 }
 .project-order {
-  font-size: 10px;
+  font-size: 1rem;
   color: #a0a3b1;
   align-self: flex-start;
   margin-top: 7px;
 }
 .research-select small {
-  font-size: 8px;
+  font-size: 1rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
@@ -765,7 +765,7 @@ button:disabled {
   left: 28px;
   top: 26px;
   letter-spacing: 0.1em;
-  font-size: 8px;
+  font-size: 1rem;
   color: var(--indigo);
 }
 .art-dot {
@@ -786,7 +786,7 @@ button:disabled {
   margin: 14px 0;
 }
 .research-feature-copy p {
-  font-size: 13px;
+  font-size: 1rem;
   max-width: 500px;
 }
 .tags {
@@ -798,7 +798,7 @@ button:disabled {
 .tags > span {
   border: 1px solid #d5d6e8;
   border-radius: 100px;
-  font-size: 8px;
+  font-size: 1rem;
   padding: 7px 10px;
   color: var(--indigo);
 }
@@ -814,7 +814,7 @@ button:disabled {
   max-width: 670px;
 }
 .research-note p {
-  font-size: 13px;
+  font-size: 1rem;
   margin: 0;
 }
 .publication-grid {
@@ -852,7 +852,7 @@ button:disabled {
   color: #a65a00;
 }
 .publication-cover > span {
-  font-size: 9px;
+  font-size: 1rem;
   letter-spacing: 0.15em;
   line-height: 1.6;
   z-index: 1;
@@ -888,13 +888,13 @@ button:disabled {
   display: flex;
   justify-content: space-between;
   gap: 15px;
-  font-size: 7px;
+  font-size: 1rem;
   letter-spacing: 0.13em;
   color: #8a8f9e;
   margin-bottom: 18px;
 }
 .journal {
-  font-size: 10px;
+  font-size: 1rem;
   color: var(--indigo);
   margin: 0 0 9px;
   line-height: 1.5;
@@ -917,7 +917,7 @@ button:disabled {
   color: var(--blue);
 }
 .publication-authors {
-  font-size: 12px;
+  font-size: 1rem;
   margin-bottom: 20px;
 }
 .publication-actions {
@@ -929,7 +929,7 @@ button:disabled {
   padding-top: 10px;
 }
 .publication-actions .text-link {
-  font-size: 10px;
+  font-size: 1rem;
   border: 0;
 }
 .unavailable,
@@ -937,7 +937,7 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 9px;
+  font-size: 1rem;
   color: #8b90a0;
 }
 .paper-action {
@@ -947,7 +947,7 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 10px;
+  font-size: 1rem;
   color: var(--muted);
   margin: 0 0 20px;
 }
@@ -955,7 +955,7 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 10px;
+  font-size: 1rem;
   border: 0;
   background: none;
   color: var(--blue);
@@ -984,7 +984,7 @@ button:disabled {
   border: 0;
   outline-offset: 0;
   background: transparent;
-  font-size: 12px;
+  font-size: 1rem;
 }
 .filter-row {
   display: flex;
@@ -1010,7 +1010,7 @@ button:disabled {
   border-radius: 100px;
   background: white;
   padding: 9px 16px;
-  font-size: 10px;
+  font-size: 1rem;
   color: var(--muted);
 }
 .year-chips button[aria-pressed="true"],
@@ -1020,7 +1020,7 @@ button:disabled {
   border-color: var(--blue);
 }
 .sort-label {
-  font-size: 9px;
+  font-size: 1rem;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -1029,7 +1029,7 @@ button:disabled {
 .sort-label select {
   border: 0;
   background: none;
-  font-size: 10px;
+  font-size: 1rem;
   color: var(--ink);
   padding: 8px;
 }
@@ -1070,7 +1070,7 @@ button:disabled {
   flex: 1;
 }
 .milestone-copy small {
-  font-size: 7px;
+  font-size: 1rem;
   letter-spacing: 0.12em;
   color: var(--muted);
   display: block;
@@ -1105,7 +1105,7 @@ button:disabled {
   max-width: 840px;
 }
 .milestone-detail p {
-  font-size: 13px;
+  font-size: 1rem;
   margin: 0;
 }
 .partner-grid {
@@ -1179,7 +1179,7 @@ button:disabled {
   color: #b45e00;
 }
 .resource-category {
-  font-size: 7px;
+  font-size: 1rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
@@ -1190,7 +1190,7 @@ button:disabled {
   line-height: 1.25;
 }
 .resource-card > p {
-  font-size: 12px;
+  font-size: 1rem;
   line-height: 1.8;
   margin-bottom: 28px;
 }
@@ -1207,7 +1207,7 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 9px;
+  font-size: 1rem;
   color: var(--muted);
 }
 .coming-soon i {
@@ -1217,7 +1217,7 @@ button:disabled {
   background: var(--orange);
 }
 .resource-index {
-  font-size: 9px;
+  font-size: 1rem;
   color: #a6aab5;
 }
 .resource-filters {
@@ -1233,7 +1233,7 @@ button:disabled {
   display: flex;
   gap: 10px;
   align-items: center;
-  font-size: 8px;
+  font-size: 1rem;
   letter-spacing: 0.08em;
   color: var(--muted);
   margin-bottom: 55px;
@@ -1248,7 +1248,7 @@ button:disabled {
   color: var(--blue);
 }
 .page-hero p {
-  font-size: 13px;
+  font-size: 1rem;
   max-width: 500px;
   position: relative;
   z-index: 1;
@@ -1288,7 +1288,7 @@ button:disabled {
   margin-top: 20px;
 }
 .contact-information > p {
-  font-size: 13px;
+  font-size: 1rem;
   max-width: 350px;
 }
 .contact-item {
@@ -1302,7 +1302,7 @@ button:disabled {
   color: var(--indigo);
 }
 .contact-item h3 {
-  font-size: 13px;
+  font-size: 1rem;
   margin: 0 0 10px;
   letter-spacing: 0;
 }
@@ -1310,12 +1310,12 @@ button:disabled {
 .contact-item p {
   font-style: normal;
   line-height: 1.8;
-  font-size: 12px;
+  font-size: 1rem;
   color: var(--muted);
   margin: 0;
 }
 .contact-item a {
-  font-size: 13px;
+  font-size: 1rem;
   color: var(--blue);
 }
 .contact-form {
@@ -1330,7 +1330,7 @@ button:disabled {
 }
 .contact-form label {
   display: block;
-  font-size: 10px;
+  font-size: 1rem;
   margin: 0 0 20px;
   color: var(--ink);
 }
@@ -1342,7 +1342,7 @@ button:disabled {
   background: white;
   border-radius: 9px;
   padding: 14px 15px;
-  font-size: 12px;
+  font-size: 1rem;
   margin-top: 9px;
   resize: vertical;
   color: var(--ink);
@@ -1352,7 +1352,7 @@ button:disabled {
   left: -9999px;
 }
 .form-notice {
-  font-size: 10px;
+  font-size: 1rem;
   line-height: 1.6;
   margin: 0 0 22px;
 }
@@ -1361,7 +1361,7 @@ button:disabled {
 }
 .form-success,
 .form-error {
-  font-size: 12px;
+  font-size: 1rem;
   margin: 15px 0 0;
 }
 .form-error {
@@ -1383,7 +1383,7 @@ button:disabled {
 }
 .footer-top .eyebrow {
   color: #9fa6c9;
-  font-size: 8px;
+  font-size: 1rem;
 }
 .footer-top h2 {
   font-size: 57px;
@@ -1405,7 +1405,7 @@ button:disabled {
   gap: 15px;
   align-items: center;
   color: #c2c7dc;
-  font-size: 10px;
+  font-size: 1rem;
   line-height: 1.6;
 }
 .university-lockup img {
@@ -1418,7 +1418,7 @@ button:disabled {
 }
 .university-lockup small {
   display: block;
-  font-size: 8px;
+  font-size: 1rem;
   color: #828db0;
   margin-top: 4px;
 }
@@ -1429,7 +1429,7 @@ button:disabled {
   padding-block: 40px;
 }
 .footer-grid h3 {
-  font-size: 10px;
+  font-size: 1rem;
   letter-spacing: 0.04em;
   margin-bottom: 18px;
   color: white;
@@ -1437,7 +1437,7 @@ button:disabled {
 .footer-grid p,
 .footer-grid a {
   display: block;
-  font-size: 10px;
+  font-size: 1rem;
   color: #8f9abb;
   line-height: 2;
   margin-bottom: 4px;
@@ -1458,7 +1458,7 @@ button:disabled {
   align-items: center;
   gap: 25px;
   padding-top: 20px;
-  font-size: 8px;
+  font-size: 1rem;
   color: #6f7b9e;
 }
 .footer-bottom > span:last-child {
@@ -1489,7 +1489,7 @@ button:disabled {
   top: 18px;
 }
 .dialog-body > .eyebrow {
-  font-size: 8px;
+  font-size: 1rem;
   margin-bottom: 25px;
   max-width: 85%;
 }
@@ -1498,7 +1498,7 @@ button:disabled {
   line-height: 1.2;
 }
 .dialog-body p {
-  font-size: 14px;
+  font-size: 1rem;
 }
 .dialog-body .button {
   margin-top: 15px;
@@ -1512,7 +1512,7 @@ button:disabled {
   gap: 15px;
   border-top: 1px solid var(--line);
   padding: 16px 0;
-  font-size: 12px;
+  font-size: 1rem;
 }
 .paper-facts dt {
   color: var(--muted);
@@ -1522,7 +1522,7 @@ button:disabled {
   line-height: 1.6;
 }
 .content-note {
-  font-size: 12px;
+  font-size: 1rem;
   padding: 20px 23px;
   border-left: 3px solid var(--orange);
   background: var(--wash);
@@ -1547,7 +1547,7 @@ button:disabled {
   margin: 30px 0 12px;
 }
 .prose p {
-  font-size: 14px;
+  font-size: 1rem;
 }
 .prose a {
   text-decoration: underline;
@@ -1572,7 +1572,7 @@ button:disabled {
   animation: line-flow 8s linear infinite;
 }
 .abstract-preview {
-  font-size: 12px;
+  font-size: 1rem;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -1633,7 +1633,7 @@ button:disabled {
 @media (max-width: 1150px) {
   .nav {
     gap: 15px;
-    font-size: 10px;
+    font-size: 1rem;
   }
   .brand {
     width: 165px;
@@ -1645,7 +1645,7 @@ button:disabled {
     padding-right: 28px;
   }
   .hero-secondary {
-    font-size: 10px;
+    font-size: 1rem;
   }
   .hero-actions {
     gap: 18px;
@@ -1712,7 +1712,7 @@ button:disabled {
     border: 1px solid var(--line);
     border-radius: 0 0 24px 24px;
     box-shadow: 0 20px 30px #080d2810;
-    font-size: 13px;
+    font-size: 1rem;
   }
   .compressed .nav {
     top: calc(100% + 10px);
@@ -1749,28 +1749,28 @@ button:disabled {
   .hero-glass {
     left: 20px;
     right: 20px;
-    font-size: 13px;
+    font-size: 1rem;
     padding: 15px;
     gap: 12px;
   }
   .hero-glass small {
-    font-size: 9px;
+    font-size: 1rem;
   }
   .hero-glass svg {
     width: 25px;
   }
   .hero-description {
-    font-size: 13px;
+    font-size: 1rem;
   }
   .hero-lab {
-    font-size: 12px;
+    font-size: 1rem;
   }
   .hero-actions {
     gap: 20px;
   }
   .hero-affiliation {
     margin-top: 28px;
-    font-size: 8px;
+    font-size: 1rem;
     gap: 10px;
   }
   .hero-affiliation img {
@@ -1801,7 +1801,7 @@ button:disabled {
     gap: 6px;
   }
   .scale-tabs button {
-    font-size: 8px;
+    font-size: 1rem;
     padding: 11px 8px;
     gap: 7px;
   }
@@ -1819,7 +1819,7 @@ button:disabled {
     font-size: 18px;
   }
   .research-select small {
-    font-size: 7px;
+    font-size: 1rem;
   }
   .research-feature-copy {
     padding: 10px 25px 28px;
@@ -1872,7 +1872,7 @@ button:disabled {
     font-size: 38px;
   }
   .affiliation {
-    font-size: 7px;
+    font-size: 1rem;
     padding-inline: 6vw;
     height: 28px;
   }
@@ -1919,31 +1919,31 @@ button:disabled {
     letter-spacing: -0.065em;
   }
   .hero .eyebrow {
-    font-size: 8px;
+    font-size: 1rem;
   }
   .hero-lab {
-    font-size: 12px;
+    font-size: 1rem;
   }
   .hero-description {
-    font-size: 13px;
+    font-size: 1rem;
     max-width: 380px;
   }
   .hero-actions {
     gap: 20px;
   }
   .button {
-    font-size: 10px;
+    font-size: 1rem;
     padding: 14px 20px;
     gap: 19px;
     min-height: 46px;
   }
   .hero-secondary {
-    font-size: 10px;
+    font-size: 1rem;
     gap: 11px;
   }
   .hero-affiliation {
     margin-top: 27px;
-    font-size: 8px;
+    font-size: 1rem;
   }
   .hero-affiliation img {
     width: 78px;
@@ -1960,31 +1960,31 @@ button:disabled {
   .art-label {
     top: 23px;
     left: 23px;
-    font-size: 7px;
+    font-size: 1rem;
   }
   .hero-glass {
     bottom: 55px;
     padding: 16px;
     left: 20px;
     right: 20px;
-    font-size: 14px;
+    font-size: 1rem;
   }
   .hero-art-caption {
     bottom: 26px;
     left: 23px;
-    font-size: 6px;
+    font-size: 1rem;
   }
   .hero-glass small {
-    font-size: 9px;
+    font-size: 1rem;
   }
   .scroll-cue {
     bottom: 11px;
-    font-size: 6px;
+    font-size: 1rem;
   }
   .research-ribbon {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    font-size: 8px;
+    font-size: 1rem;
     gap: 14px 25px;
     padding: 20px 6vw;
   }
@@ -2016,15 +2016,15 @@ button:disabled {
     font-size: 39px;
   }
   .section-heading .eyebrow {
-    font-size: 7px;
+    font-size: 1rem;
     margin-bottom: 15px;
   }
   .section-heading p {
-    font-size: 12px;
+    font-size: 1rem;
     margin-top: 14px;
   }
   .section-heading > .text-link {
-    font-size: 10px;
+    font-size: 1rem;
   }
   .introduction {
     grid-template-columns: 1fr;
@@ -2034,7 +2034,7 @@ button:disabled {
     font-size: 19px;
   }
   .intro-copy p {
-    font-size: 13px;
+    font-size: 1rem;
   }
   .scale-section {
     grid-template-columns: 1fr;
@@ -2048,14 +2048,14 @@ button:disabled {
     font-size: 53px;
   }
   .scale-sticky > .eyebrow {
-    font-size: 7px;
+    font-size: 1rem;
   }
   .scale-display {
     height: 300px;
     margin-top: 22px;
   }
   .scale-tabs button {
-    font-size: 9px;
+    font-size: 1rem;
     padding: 12px 11px;
   }
   .scale-chapters {
@@ -2086,7 +2086,7 @@ button:disabled {
     margin: 16px 0;
   }
   .scale-chapter p {
-    font-size: 13px;
+    font-size: 1rem;
   }
   .chapter-rule {
     width: 35px;
@@ -2120,17 +2120,17 @@ button:disabled {
     background: #eeeef8;
   }
   .research-select strong {
-    font-size: 14px;
+    font-size: 1rem;
     line-height: 1.3;
     margin-top: 8px;
   }
   .research-select small {
-    font-size: 6px;
+    font-size: 1rem;
     line-height: 1.5;
     display: block;
   }
   .research-select .project-order {
-    font-size: 7px;
+    font-size: 1rem;
     margin-top: 1px;
   }
   .research-select svg {
@@ -2146,16 +2146,16 @@ button:disabled {
     font-size: 28px;
   }
   .research-feature-copy p {
-    font-size: 12px;
+    font-size: 1rem;
   }
   .research-feature-copy > .eyebrow {
-    font-size: 7px;
+    font-size: 1rem;
   }
   .tags > span {
-    font-size: 7px;
+    font-size: 1rem;
   }
   .research-note p {
-    font-size: 11px;
+    font-size: 1rem;
   }
   .publication-card {
     grid-template-columns: 1fr;
@@ -2172,7 +2172,7 @@ button:disabled {
     font-size: 37px;
   }
   .publication-cover > span {
-    font-size: 7px;
+    font-size: 1rem;
   }
   .publication-cover > svg {
     top: 24px;
@@ -2183,7 +2183,7 @@ button:disabled {
     padding: 24px;
   }
   .publication-topline {
-    font-size: 6px;
+    font-size: 1rem;
     margin-bottom: 17px;
   }
   .publication-body h3 {
@@ -2191,19 +2191,19 @@ button:disabled {
     line-height: 1.2;
   }
   .journal {
-    font-size: 9px;
+    font-size: 1rem;
   }
   .publication-authors {
-    font-size: 10px;
+    font-size: 1rem;
   }
   .publication-actions {
     gap: 21px;
   }
   .publication-actions .text-link {
-    font-size: 9px;
+    font-size: 1rem;
   }
   .unavailable {
-    font-size: 8px;
+    font-size: 1rem;
   }
   .publication-tools {
     padding: 17px;
@@ -2214,7 +2214,7 @@ button:disabled {
     height: 48px;
   }
   .search-field input {
-    font-size: 10px;
+    font-size: 1rem;
     min-width: 0;
   }
   .search-field svg {
@@ -2229,7 +2229,7 @@ button:disabled {
     gap: 5px;
   }
   .year-chips button {
-    font-size: 9px;
+    font-size: 1rem;
     padding: 8px 12px;
   }
   .year-chips > svg {
@@ -2238,13 +2238,13 @@ button:disabled {
   }
   .sort-label {
     margin-left: auto;
-    font-size: 8px;
+    font-size: 1rem;
   }
   .sort-label select {
-    font-size: 9px;
+    font-size: 1rem;
   }
   .publication-count {
-    font-size: 9px;
+    font-size: 1rem;
   }
   .milestone summary {
     gap: 14px;
@@ -2259,7 +2259,7 @@ button:disabled {
     width: 24px;
   }
   .milestone-copy small {
-    font-size: 6px;
+    font-size: 1rem;
     margin-bottom: 8px;
   }
   .milestone-copy strong {
@@ -2277,7 +2277,7 @@ button:disabled {
     padding: 0 15px 24px 58px;
   }
   .milestone-detail p {
-    font-size: 11px;
+    font-size: 1rem;
   }
   .partner-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -2311,36 +2311,36 @@ button:disabled {
     max-width: 280px;
   }
   .resource-card p {
-    font-size: 12px;
+    font-size: 1rem;
     max-width: 330px;
     margin-bottom: 25px;
   }
   .resource-category {
-    font-size: 8px;
+    font-size: 1rem;
   }
   .resource-card-bottom {
     padding-top: 17px;
   }
   .resource-filters button {
-    font-size: 9px;
+    font-size: 1rem;
     padding: 9px 13px;
   }
   .page-hero {
     padding: 25px 6vw 42px;
   }
   .breadcrumb {
-    font-size: 7px;
+    font-size: 1rem;
     margin-bottom: 40px;
   }
   .page-hero .eyebrow {
-    font-size: 7px;
+    font-size: 1rem;
   }
   .page-hero h1 {
     font-size: 48px;
     margin-block: 22px;
   }
   .page-hero p {
-    font-size: 12px;
+    font-size: 1rem;
     max-width: 330px;
   }
   .page-orb {
@@ -2357,13 +2357,13 @@ button:disabled {
   }
   .about-body > .eyebrow {
     margin-bottom: 15px;
-    font-size: 7px;
+    font-size: 1rem;
   }
   .about-body > div p:first-child {
     font-size: 19px;
   }
   .about-body p {
-    font-size: 13px;
+    font-size: 1rem;
   }
   .contact-layout {
     grid-template-columns: 1fr;
@@ -2373,17 +2373,17 @@ button:disabled {
     font-size: 45px;
   }
   .contact-information > .eyebrow {
-    font-size: 7px;
+    font-size: 1rem;
   }
   .contact-information > p {
-    font-size: 12px;
+    font-size: 1rem;
   }
   .contact-item {
     margin-top: 25px;
   }
   .contact-item address,
   .contact-item p {
-    font-size: 11px;
+    font-size: 1rem;
   }
   .contact-form {
     padding: 25px;
@@ -2405,7 +2405,7 @@ button:disabled {
     font-size: 44px;
   }
   .footer-top .eyebrow {
-    font-size: 7px;
+    font-size: 1rem;
   }
   .footer-marks {
     display: flex;
@@ -2440,19 +2440,19 @@ button:disabled {
     grid-column: auto;
   }
   .footer-grid h3 {
-    font-size: 9px;
+    font-size: 1rem;
     margin-bottom: 12px;
   }
   .footer-grid p,
   .footer-grid a {
-    font-size: 9px;
+    font-size: 1rem;
     line-height: 2;
   }
   .footer-bottom {
     align-items: flex-start;
     flex-direction: column;
     gap: 13px;
-    font-size: 7px;
+    font-size: 1rem;
     line-height: 1.6;
   }
   .footer-bottom > span:last-child {
@@ -2466,26 +2466,26 @@ button:disabled {
     font-size: 29px;
   }
   .dialog-body p {
-    font-size: 12px;
+    font-size: 1rem;
   }
   .paper-facts > div {
     grid-template-columns: 1fr;
     gap: 6px;
-    font-size: 11px;
+    font-size: 1rem;
   }
   .dialog-close {
     right: 12px;
     top: 12px;
   }
   .content-note {
-    font-size: 11px;
+    font-size: 1rem;
     padding: 17px;
   }
   .prose h2 {
     font-size: 25px;
   }
   .prose p {
-    font-size: 12px;
+    font-size: 1rem;
   }
   .not-found h1 {
     font-size: 44px;
@@ -2502,13 +2502,13 @@ button:disabled {
     gap: 16px;
   }
   .hero-secondary {
-    font-size: 9px;
+    font-size: 1rem;
   }
   .button {
     padding-inline: 17px;
   }
   .scale-tabs button {
-    font-size: 8px;
+    font-size: 1rem;
     gap: 5px;
     padding: 10px;
   }
@@ -2584,5 +2584,5 @@ button:disabled {
 .logo-window{overflow:hidden}.logo-track,.logo-group{display:flex;width:max-content}.logo-track{animation:logos 30s linear infinite}.logo-group .partner-logo{width:clamp(145px,18vw,240px);margin:8px}.logo-track.paused,.logo-window:hover .logo-track,.logo-window:focus-within .logo-track{animation-play-state:paused}@keyframes logos{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.logo-track{animation:none}.logo-window{overflow:auto}.logo-group[aria-hidden]{display:none}}
 .mobile-page{display:none}.nav-space{height:72px}.header,.header.compressed{min-height:58px}.brand img{height:54px;width:auto}.hero{min-height:0;gap:clamp(1rem,3vw,3rem);padding-block:clamp(1.4rem,4vw,3.4rem);background:linear-gradient(110deg,#fff4df,#fff 68%)}.hero-copy{padding-block:0}.hero h1,.page-hero h1{font-size:clamp(2.25rem,4.4vw,4.4rem)}.hero-art{height:clamp(190px,28vw,350px);min-height:0;aspect-ratio:auto;box-shadow:0 12px 30px #13244922}.hero-art img{height:100%;object-fit:cover}.section{padding-block:clamp(1.8rem,4vw,3.8rem)}.section h2,.footer h2{font-size:clamp(1.65rem,3vw,3rem)}.page-hero{min-height:0;padding-block:clamp(1.8rem,4vw,3.4rem);background:linear-gradient(106deg,#121c3d,#234568);border-bottom:4px solid #f39828}.page-hero h1,.page-hero h1 em,.page-hero p{color:white}.page-hero p:empty{display:none}.page-hero p{margin-bottom:0}.nav a[aria-current=page]{box-shadow:inset 0 -3px #f68a15}.nav .nav-cta,.nav .nav-cta:hover,.nav .nav-cta:focus{color:#fff;background:#151e40}.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:1rem}.news-card{padding:1.5rem;border-radius:16px;background:linear-gradient(145deg,#173759,#10192f);color:#fff;border-top:4px solid #ef9738;box-shadow:0 9px 20px #10204022;transition:transform .25s}.news-card:nth-child(even){background:linear-gradient(135deg,#ffe6b8,#fff6e7);color:#18213b}.news-card h3{font-size:1.16rem;color:inherit;margin:1rem 0 .4rem}.news-card p{color:inherit}.news-card:hover{transform:perspective(700px) rotateX(3deg) translateY(-3px)}.team-grid .empty-state{background:#ebf1f7;border-left:4px solid #df8625}.collaborators-section,.research-section{background:#edf3f8}.section [data-reveal]{opacity:1;transform:none}.logo-track{animation-iteration-count:1;animation-duration:5s}.logo-window{overflow-x:auto}.logo-group[aria-hidden=true]{pointer-events:none}
 html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-@media(max-width:980px){.mobile-page{display:block;margin-left:auto;font-size:.8rem;font-weight:700;border-bottom:3px solid #ed9025}.header{gap:.65rem}.hero-art{height:clamp(145px,35vw,255px)}}
+@media(max-width:980px){.mobile-page{display:block;margin-left:auto;font-size:.875rem;font-weight:700;border-bottom:3px solid #ed9025}.header{gap:.65rem}.hero-art{height:clamp(145px,35vw,255px)}}
 @media(max-width:600px){.hero{padding:1.25rem;gap:1rem}.hero h1{font-size:2.25rem}.hero-art{height:155px}.hero-description{margin-block:.5rem;line-height:1.45}.hero-actions{margin-top:.75rem}.brand img{max-width:120px;object-fit:contain}.nav-space{height:62px}.page-hero{padding:1.5rem}.news-grid{grid-template-columns:1fr}.news-card{padding:1rem}}

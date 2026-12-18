@@ -50,7 +50,7 @@ export default function InnerPage({ path, data }) {
             aria-label={copy("Mission and vision")}
           >
             {["mission", "vision"].map((field) => (
-              <article className="purpose-card" key={field} tabIndex={0}>
+              <article className="purpose-card" key={field}>
                 <Icon name={field === "mission" ? "target" : "eye"} size={25} />
                 <h2>
                   {field === "mission" ? copy("Mission") : copy("Vision")}
@@ -64,7 +64,7 @@ export default function InnerPage({ path, data }) {
         <section className="section inner-content">
           {path === "/services/" && (
             <>
-              <CapabilityList title={page?.engineeringServicesTitle} items={page?.engineeringServices} />
+              <CapabilityList title={page?.engineeringServicesTitle} items={page?.engineeringServices} variant="engineering" />
               <Projects data={data.projects} expertise={data.expertise} />
               <CapabilityList title={page?.softwareExpertiseTitle} items={page?.softwareExpertise} />
             </>

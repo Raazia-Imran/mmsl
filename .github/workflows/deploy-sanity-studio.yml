@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - name: Deploy Studio using repository secret
         working-directory: cms-backend
         env:
@@ -32,7 +32,8 @@ jobs:
             echo "::error::Studio deployment requires SANITY_AUTH_TOKEN."
             exit 1
           fi
-          npx sanity deploy --url multiscale-ned-lab --yes
+          ../node_modules/.bin/sanity deploy --url multiscale-ned-lab --yes
           node seed/client-revision.mjs --apply
           node seed/approved-services.mjs --apply
           node seed/publications-20261218.mjs --apply
+          node seed/phone-extension-2315.mjs --apply

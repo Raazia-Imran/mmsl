@@ -75,7 +75,6 @@ export default function SwipeCarousel({ label, children }) {
         className="highlight-viewport"
         id={id}
         ref={view}
-        tabIndex={0}
         onDragStart={(e) => e.preventDefault()}
         onPointerDown={(e) => {
           if (e.pointerType === "mouse" && e.button === 0) {

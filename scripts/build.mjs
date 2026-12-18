@@ -54,7 +54,6 @@ for (const route of [...paths, "/404/"]) {
     `<meta ${type}="${name}" content="${escape(value)}"/>`;
   const og = (name, value) => meta(`og:${name}`, value, "property");
   const tags = [
-    `<title>${escape(title)}</title>`,
     meta("description", description),
     meta("robots", robots),
     og("title", title),
@@ -108,6 +107,7 @@ for (const route of [...paths, "/404/"]) {
       `<link rel="icon" href="${escape(favicon)}"/><link rel="apple-touch-icon" href="${escape(favicon)}"/>`,
     )
     .replace("<!--app-html-->", () => render(route))
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${escape(title)}</title>`)
     .replace("<!--page-meta-->", () => tags.join("\n"))
     .replace(
       "</head>",

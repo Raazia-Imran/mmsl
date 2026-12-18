@@ -48,7 +48,6 @@ export default function Projects({ data, expertise = [], compact = false }) {
                 <article
                   className="expertise-glass"
                   key={entry._id}
-                  tabIndex={0}
                 >
                   <ProjectArtwork image={entry.image} alt={entry.imageAlt} />
                   <h3>{entry.title}</h3>

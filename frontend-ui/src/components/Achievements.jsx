@@ -15,7 +15,6 @@ export default function Achievements({ data, label, emptyLabel }) {
           <article
             className={`news-card highlight-card${item.placeholder ? " placeholder-card" : ""}`}
             key={item._id}
-            tabIndex={0}
             aria-label={
               item.placeholder ? copy("News card awaiting content") : undefined
             }
