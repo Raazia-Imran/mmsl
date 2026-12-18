@@ -4,7 +4,7 @@ import Icon from "./Icon.jsx";
 import FilterSelect from "./FilterSelect.jsx";
 import Dialog from "./Dialog.jsx";
 import { safeUrl } from "../content.js";
-import { authorLine, filterPublications, formatCitation, publicationTypes, researchTopics } from "../publications.js";
+import { authorLine, filterPublications, approvedPublications, publicationTypes, researchTopics } from "../publications.js";
 
 const doiLink = (paper) => /^10\.[0-9]{4,9}\/\S+$/.test(paper.doi || "") ? `https://doi.org/${encodeURI(paper.doi)}` : null;
 const webLink = (value) => {
@@ -27,8 +27,6 @@ function PublicationLinks({ paper }) {
 
 function PublicationDetails({ paper, onClose }) {
   const copy = useCopy();
-  const [status, setStatus] = useState("");
-  const citation = formatCitation(paper);
   const publisher = webLink(paper.url) || doiLink(paper);
   const facts = [
     ["Authors", authorLine(paper)], ["Publication type", paper.publicationType],
@@ -37,10 +35,6 @@ function PublicationDetails({ paper, onClose }) {
     ["Volume", paper.volume], ["Issue", paper.issue], ["Article number", paper.articleNumber],
     ["DOI", paper.doi]
   ].filter(([, value]) => value);
-  async function copyCitation() {
-    try { await navigator.clipboard.writeText(citation); setStatus(copy("Citation copied")); }
-    catch { setStatus(copy("Copy failed. Select the citation text instead.")); }
-  }
   return <Dialog title={paper.title} onClose={onClose}>
     <div className="publication-detail">
       <dl className="paper-facts">{facts.map(([label, value]) => <div key={label}><dt>{copy(label)}</dt><dd>{label === "DOI" && doiLink(paper) ? <a href={doiLink(paper)} target="_blank" rel="noopener noreferrer">{value}</a> : value}</dd></div>)}</dl>
@@ -48,7 +42,6 @@ function PublicationDetails({ paper, onClose }) {
       {paper.abstract && <><h3>{copy("Abstract")}</h3><p>{paper.abstract}</p></>}
       {!!paper.highlights?.length && <><h3>{copy("Research highlights")}</h3><ul className="paper-highlights">{paper.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul></>}
       {!!paper.keywords?.length && <><h3>{copy("Keywords")}</h3><div className="research-tags">{paper.keywords.map((keyword) => <span key={keyword}>{keyword}</span>)}</div></>}
-      <div className="citation-box"><h3>{copy("Citation")}</h3><p>{citation}</p><button className="paper-action" type="button" onClick={copyCitation}>{copy("Copy citation")}</button><span role="status">{status}</span></div>
       <div className="publication-detail-actions">
         {publisher && <a className="button primary" href={publisher} target="_blank" rel="noopener noreferrer">{copy("Publisher article")} <Icon name="upRight" /></a>}
         {pdfLink(paper) && <a className="button secondary" href={pdfLink(paper)} target="_blank" rel="noopener noreferrer">{copy("Open paper PDF")} <Icon name="download" /></a>}
@@ -66,16 +59,17 @@ export default function Publications({ data, compact = false }) {
   const [sort, setSort] = useState("newest");
   const [selected, setSelected] = useState(null);
   const close = useCallback(() => setSelected(null), []);
-  const years = useMemo(() => [...new Set(data.map((paper) => paper.year).filter(Number.isFinite))].sort((a, b) => b - a), [data]);
-  const filtered = useMemo(() => filterPublications(data, { query, year, topic, type, sort }), [data, query, year, topic, type, sort]);
+  const approved = useMemo(() => approvedPublications(data), [data]);
+  const years = useMemo(() => [...new Set(approved.map((paper) => paper.year).filter(Number.isFinite))].sort((a, b) => b - a), [approved]);
+  const filtered = useMemo(() => filterPublications(approved, { query, year, topic, type, sort }), [approved, query, year, topic, type, sort]);
   const active = query || year !== "all" || topic !== "all" || type !== "all" || sort !== "newest";
   return <div className={`publication-catalogue${compact ? " compact-catalogue" : ""}`}>
     {!compact && <div className="publication-tools" data-reveal>
       <label className="search-field"><Icon name="search" /><input type="search" aria-label={copy("Search publications")} placeholder={copy("Search by title, author, topic or DOI")} value={query} onChange={(event) => setQuery(event.target.value)} /></label>
       <div className="paper-filters">
         <FilterSelect label={copy("Publication year")} value={year} onChange={setYear} options={options(years, copy("All years"))} />
-        <FilterSelect label={copy("Research topic")} value={topic} onChange={setTopic} options={options(researchTopics(data), copy("All research topics"))} />
-        <FilterSelect label={copy("Publication type")} value={type} onChange={setType} options={options(publicationTypes(data), copy("All publication types"))} />
+        <FilterSelect label={copy("Research topic")} value={topic} onChange={setTopic} options={options(researchTopics(approved), copy("All research topics"))} />
+        <FilterSelect label={copy("Publication type")} value={type} onChange={setType} options={options(publicationTypes(approved), copy("All publication types"))} />
         <FilterSelect label={copy("Sort publications")} value={sort} onChange={setSort} options={[{ value: "newest", label: copy("Newest research") }, { value: "oldest", label: copy("Oldest first") }]} />
       </div>
     </div>}

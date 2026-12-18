@@ -2,7 +2,6 @@ import { useCopy } from "../components/ContentCopy.jsx";
 import MotionPreference from "../components/MotionPreference.jsx";
 import React from "react";
 import CapabilityList from "../components/CapabilityList.jsx";
-import CitationSources from "../components/CitationSources.jsx";
 import Projects from "../components/Projects.jsx";
 import Publications from "../components/Publications.jsx";
 import Achievements from "../components/Achievements.jsx";
@@ -69,10 +68,7 @@ export default function InnerPage({ path, data }) {
               <CapabilityList title={page?.softwareExpertiseTitle} items={page?.softwareExpertise} />
             </>
           )}
-          {path === "/publications/" && <>
-              <Publications data={data.publications} />
-              <CitationSources title={page?.citationSourcesTitle} items={page?.citationSources} />
-            </>}
+          {path === "/publications/" && <Publications data={data.publications} />}
           {path === "/achievements/" && (
             <Achievements data={data.achievements} label={title} emptyLabel={copy("No achievements have been added yet.")} />
           )}

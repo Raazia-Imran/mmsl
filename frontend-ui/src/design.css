@@ -1288,9 +1288,6 @@ html[data-motion="off"] :is(.abstract-shapes span, .collage-photo) { animation: 
 .capability-card { background: #fff; border: 1px solid #dddded; border-left: 3px solid var(--orange); border-radius: 12px; padding: clamp(1rem,2vw,1.5rem); }
 .capability-card h3 { margin: 0 0 .5rem; color: var(--navy); font-size: 1.35rem; }
 .capability-card p { margin: 0; line-height: 1.65; color: var(--muted); }
-.citation-links { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: .7rem; padding: 0; list-style: none; }
-.citation-links a { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .85rem 1rem; border: 1px solid #dddded; border-radius: 8px; background: #fff; color: var(--navy); }
-.citation-links a:hover { border-color: var(--navy); }
 
 /* Publication catalogue: editorial cards with restrained depth and brand geometry. */
 .publication-catalogue .publication-tools { grid-template-columns: 1fr; padding: 1rem; gap: .8rem; box-shadow: 0 14px 36px #25275912; }
@@ -1316,11 +1313,6 @@ html[data-motion="off"] :is(.abstract-shapes span, .collage-photo) { animation: 
 .publication-detail .paper-facts dd { overflow-wrap: anywhere; }
 .publication-detail h3 { font-size: 1.22rem; margin-top: 1.5rem; }
 .publication-detail p, .paper-highlights { font-size: 1rem; line-height: 1.7; }
-.citation-box { padding: 1rem; border-radius: 9px; background: #f0f1fa; margin-top: 1.5rem; }
-.citation-box h3 { margin: 0 0 .5rem; }
-.citation-box p { overflow-wrap: anywhere; }
-.citation-box button { color: var(--navy); font: inherit; border: 1px solid #ccd0e5; border-radius: 6px; background: white; padding: .5rem .8rem; }
-.citation-box [role="status"] { font-size: .875rem; margin-left: .6rem; }
 .publication-detail-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) { .publication-catalogue .publication-card:hover { transform: translateY(-5px) rotateX(1.5deg); box-shadow: 0 22px 36px #25275920; } }
 html[data-motion="off"] .publication-catalogue .publication-card { transform: none; transition: none; }

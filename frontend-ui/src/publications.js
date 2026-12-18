@@ -11,8 +11,4 @@ export function filterPublications(data, { query = "", year = "all", topic = "al
       (type === "all" || paper.publicationType === type);
   }).sort((a, b) => sort === "oldest" ? (a.year || 0) - (b.year || 0) : (b.year || 0) - (a.year || 0));
 }
-export function formatCitation(paper) {
-  const authors = authorLine(paper);
-  const details = [paper.journal, [paper.volume, paper.issue && `(${paper.issue})`].filter(Boolean).join(" "), paper.articleNumber].filter(Boolean).join(", ");
-  return [authors, paper.year && `(${paper.year})`, paper.title && `${paper.title}.`, details && `${details}.`, paper.doi && `https://doi.org/${paper.doi}`].filter(Boolean).join(" ");
-}
+export const approvedPublications = (data) => data.filter((paper) => paper.reviewStatus === "approved");
