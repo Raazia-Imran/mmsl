@@ -7,6 +7,8 @@ import { karachiDay } from "./events.js";
 const data = await fetchContent(
   cmsConfig.projectId,
   cmsConfig.dataset,
+  undefined,
+  { useCdn: false },
 ).catch(() => fallbackContent);
 const content = { ...data, asOfDate: karachiDay() };
 export { paths, routeNames, content };

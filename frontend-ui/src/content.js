@@ -72,7 +72,7 @@ export function normalizeContent(data) {
   normalized.pageSettings = { ...normalized.pageSettings, pages: (normalized.pageSettings.pages || []).map((page) => ({ ...page, path: canonicalPath(page.path) })).filter((page) => paths.includes(page.path)) };
   return data.settings._id === "siteSettings" ? reviseLegacyContent(normalized) : normalized;
 }
-export async function fetchContent(projectId, dataset = "production", signal) {
+export async function fetchContent(projectId, dataset = "production", signal, { useCdn = true } = {}) {
   if (
     !projectId ||
     !/^[a-z0-9]+$/.test(projectId) ||
@@ -96,7 +96,7 @@ export async function fetchContent(projectId, dataset = "production", signal) {
     "resources": *[_type == "resource"] | order(order asc, _id asc){...,"fileUrl":file.asset->url}
   }`;
   const url = new URL(
-    `https://${projectId}.apicdn.sanity.io/v2025-02-19/data/query/${dataset}`,
+    `https://${projectId}.${useCdn ? "apicdn" : "api"}.sanity.io/v2025-02-19/data/query/${dataset}`,
   );
   url.searchParams.set("query", query);
   url.searchParams.set("perspective", "published");
