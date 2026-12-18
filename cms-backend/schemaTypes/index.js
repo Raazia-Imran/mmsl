@@ -31,6 +31,14 @@ const status = text("reviewStatus", "Client content review", {
   description:
     "The migration preserves supplied content. Confirm claims, names and links before public launch.",
 });
+const capabilityFields = (name, title) => defineField({
+  name, title, type: "array",
+  hidden: ({ document }) => document?.path !== "/services/",
+  of: [{ type: "object", fields: [
+    text("title", "Name", { validation: required }),
+    area("description", "Description"),
+  ], preview: { select: { title: "title", subtitle: "description" } } }],
+});
 const common = [order, status];
 const schema = (name, title, fields) =>
   defineType({
@@ -85,6 +93,21 @@ export const schemaTypes = [
       area("description", "Page introduction"),
       text("seoTitle", "Search result title"),
       area("seoDescription", "Search result description"),
+      text("softwareExpertiseTitle", "Software expertise heading", { hidden: ({ document }) => document?.path !== "/services/" }),
+      capabilityFields("softwareExpertise", "Software expertise"),
+      text("engineeringServicesTitle", "Engineering services heading", { hidden: ({ document }) => document?.path !== "/services/" }),
+      capabilityFields("engineeringServices", "Engineering services"),
+      text("citationSourcesTitle", "Additional citation links heading", { hidden: ({ document }) => document?.path !== "/publications/" }),
+      defineField({
+        name: "citationSources", title: "Additional publication sources", type: "array",
+        hidden: ({ document }) => document?.path !== "/publications/",
+        description: "Sources awaiting complete bibliographic records. Remove a link when its publication record is ready.",
+        of: [{ type: "object", fields: [
+          text("label", "Link label", { validation: required }),
+          defineField({ name: "url", title: "Source URL", type: "url", validation: (Rule) => Rule.required().uri({scheme: ["https"]}) }),
+        ], preview: { select: { title: "label", subtitle: "url" } } }],
+      }),
+      defineField({ name: "approvedServicesRevision", type: "number", hidden: true, readOnly: true }),
       ...["mission", "vision"].map((name) => ({
         ...area(
           name,
@@ -145,6 +168,11 @@ export const schemaTypes = [
       defineField({name: "contentRevision", type: "number", hidden: true, readOnly: true}),
       text("phoneNote", "Phone clarification"),
       text("labHead", "Lab head"),
+      text("decorationStyle", "Hero abstract patterns", {
+        initialValue: "expressive",
+        options: { list: [{ title: "Expressive", value: "expressive" }, { title: "Subtle", value: "subtle" }, { title: "Off", value: "off" }] },
+        validation: (Rule) => Rule.valid("expressive", "subtle", "off"),
+      }),
       defineField({
         name: "address",
         title: "Postal address",
@@ -292,6 +320,7 @@ export const schemaTypes = [
     }),
     text("journal", "Journal / venue"),
     url("url", "DOI or publication URL"),
+    defineField({ name: "openAccessUrl", title: "Authorized open-access PDF link", type: "url", validation: (Rule) => Rule.uri({ scheme: ["https"] }) }),
     ...common,
   ]),
   schema("newsItem", "News item", [

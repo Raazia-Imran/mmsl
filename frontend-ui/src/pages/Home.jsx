@@ -16,7 +16,7 @@ export default function Home({ data }) {
   return (
     <>
       <section className="hero">
-        <AbstractShapes />
+        <AbstractShapes style={data.settings.decorationStyle} />
         <div className="hero-copy">
           <span className="eyebrow">
             <i /> {home.eyebrow}

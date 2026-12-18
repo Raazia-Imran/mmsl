@@ -22,6 +22,7 @@ export default function Projects({ data, expertise = [], compact = false }) {
           <button
             className="service-card"
             key={project._id}
+            id={compact ? undefined : project.slug}
             onClick={() => setSelected(project)}
           >
             {project.image && (

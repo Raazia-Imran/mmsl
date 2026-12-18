@@ -467,9 +467,9 @@ html[data-motion="off"] .service-card:hover .project-art img {
   }
 }
 
-/* The warm band separates the white navigation from the viewport edge. */
+/* Clean transition from navigation to page content. */
 .header:not(.compressed) {
-  border-top: 5px solid #edc49b;
+  border-top: 0;
   background: #fffefa;
 }
 .nav .nav-cta,
@@ -1273,3 +1273,21 @@ p { font-size: 1rem; line-height: 1.65; }
   .abstract-shapes span, .collage-photo { animation: none; transition: none; }
 }
 html[data-motion="off"] :is(.abstract-shapes span, .collage-photo) { animation: none; transition: none; }
+
+
+/* Quiet, brand-aligned geometric accents remain behind readable content. */
+.abstract-ring { width: 15%; aspect-ratio: 1; border: 2px solid #f9af42; border-radius: 50%; bottom: -11%; left: -5%; opacity: .65; }
+.abstract-slant { width: 19%; height: 32%; right: 0; bottom: 0; border-left: 2px solid #f9af42; border-right: 1px solid #9ea9ff; transform: skewX(-35deg); opacity: .55; }
+.abstract-grid { width: 120px; height: 48px; left: 2%; top: 3%; background-image: linear-gradient(90deg,#f9af42 5px,transparent 5px),linear-gradient(#f9af42 5px,transparent 5px); background-size: 18px 18px; opacity: .2; mask-image: radial-gradient(ellipse,#000,transparent 75%); }
+.abstract-disc { width: clamp(45px,7vw,110px); aspect-ratio: 1; border-radius: 50%; background: #9ea9ff; right: 5%; top: -5%; opacity: .32; animation: abstract-drift 14s ease-in-out infinite alternate; }
+.abstract-outline { width: clamp(45px,8vw,120px); aspect-ratio: 1; border: 2px dashed #c9cdff; border-radius: 20%; left: 47%; bottom: 6%; transform: rotate(35deg); opacity: .28; }
+.abstract-subtle { opacity: .38; }
+.capability-section { margin-block: 0 clamp(2.5rem,5vw,4rem); }
+.capability-section:not(:first-child) { margin-top: clamp(2.5rem,5vw,4rem); }
+.capability-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 1rem; }
+.capability-card { background: #fff; border: 1px solid #dddded; border-left: 3px solid var(--orange); border-radius: 12px; padding: clamp(1rem,2vw,1.5rem); }
+.capability-card h3 { margin: 0 0 .5rem; color: var(--navy); font-size: 1.35rem; }
+.capability-card p { margin: 0; line-height: 1.65; color: var(--muted); }
+.citation-links { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: .7rem; padding: 0; list-style: none; }
+.citation-links a { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .85rem 1rem; border: 1px solid #dddded; border-radius: 8px; background: #fff; color: var(--navy); }
+.citation-links a:hover { border-color: var(--navy); }

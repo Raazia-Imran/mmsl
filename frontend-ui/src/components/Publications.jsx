@@ -121,10 +121,10 @@ export default function Publications({ data, compact = false }) {
                   {copy("View paper")}
                   <Icon name="upRight" size={16} />
                 </button>
-                {safeUrl(p.pdfUrl || p.pdfPath) ? (
+                {safeUrl(p.pdfUrl || p.openAccessUrl || p.pdfPath) ? (
                   <a
                     className="paper-action"
-                    href={safeUrl(p.pdfUrl || p.pdfPath)}
+                    href={safeUrl(p.pdfUrl || p.openAccessUrl || p.pdfPath)}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -142,12 +142,12 @@ export default function Publications({ data, compact = false }) {
                   <a
                     className="paper-action"
                     href={
-                      safeUrl(p.url) || `https://doi.org/${encodeURI(p.doi)}`
+                      (p.doi && /^10\.[0-9]{4,9}\//.test(p.doi)) ? `https://doi.org/${encodeURI(p.doi)}` : safeUrl(p.url)
                     }
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    {copy("DOI")}
+                    {p.doi ? copy("DOI") : copy("View paper")}
                     <Icon name="upRight" size={14} />
                   </a>
                 ) : null}
@@ -195,10 +195,10 @@ export default function Publications({ data, compact = false }) {
               <p>{selected.abstract}</p>
             </>
           )}
-          {safeUrl(selected.pdfUrl || selected.pdfPath) ? (
+          {safeUrl(selected.pdfUrl || selected.openAccessUrl || selected.pdfPath) ? (
             <a
               className="button primary"
-              href={safeUrl(selected.pdfUrl || selected.pdfPath)}
+              href={safeUrl(selected.pdfUrl || selected.openAccessUrl || selected.pdfPath)}
               target="_blank"
               rel="noopener noreferrer"
             >

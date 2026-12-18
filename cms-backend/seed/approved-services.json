@@ -1,0 +1,147 @@
+{
+  "services": {
+    "softwareExpertiseTitle": "Software expertise",
+    "softwareExpertise": [
+      {
+        "_key": "1",
+        "title": "ANSYS",
+        "description": "Finite element and computational fluid dynamics modelling for engineering analysis.",
+        "_type": "object"
+      },
+      {
+        "_key": "2",
+        "title": "FreeCAD",
+        "description": "Parametric computer-aided design and geometry preparation.",
+        "_type": "object"
+      },
+      {
+        "_key": "3",
+        "title": "SOLIDWORKS",
+        "description": "Computer-aided design, assembly modelling and product development.",
+        "_type": "object"
+      },
+      {
+        "_key": "4",
+        "title": "OpenFOAM",
+        "description": "Open-source computational fluid dynamics and custom numerical modelling.",
+        "_type": "object"
+      },
+      {
+        "_key": "5",
+        "title": "LAMMPS",
+        "description": "Molecular dynamics simulations of materials and molecular transport.",
+        "_type": "object"
+      },
+      {
+        "_key": "6",
+        "title": "BIOVIA Materials Studio",
+        "description": "Atomistic and molecular modelling for materials research.",
+        "_type": "object"
+      }
+    ],
+    "engineeringServicesTitle": "Engineering services",
+    "engineeringServices": [
+      {
+        "_key": "1",
+        "title": "Product Development",
+        "description": "Engineering support from idea and concept development through material selection, CAD modelling, simulation, testing and prototype development, subject to available facilities and agreed project scope.",
+        "_type": "object"
+      },
+      {
+        "_key": "2",
+        "title": "Product Optimization",
+        "description": "Evaluation and improvement of components through reverse engineering, geometry reconstruction, simulation and design iteration, with emphasis on structural integrity, weight reduction, resource efficiency and performance.",
+        "_type": "object"
+      },
+      {
+        "_key": "3",
+        "title": "Reverse Engineering",
+        "description": "Reconstruction of existing components through dimensional assessment, 3D scanning where available, CAD modelling and technical evaluation to support redesign, replication or performance improvement.",
+        "_type": "object"
+      },
+      {
+        "_key": "4",
+        "title": "FEA and CFD Simulation Studies",
+        "description": "Computational evaluation of structural, mechanical, fluid-flow and thermal performance to provide engineering insight, compare design alternatives and support informed decision-making.",
+        "_type": "object"
+      }
+    ]
+  },
+  "publications": {
+    "citationSourcesTitle": "Additional publication sources",
+    "citationSources": [
+      {
+        "_key": "1",
+        "label": "Google Scholar citation 1",
+        "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=I3BqB2AAAAAJ&sortby=pubdate&citation_for_view=I3BqB2AAAAAJ:mB3voiENLucC",
+        "_type": "object"
+      },
+      {
+        "_key": "2",
+        "label": "Google Scholar citation 2",
+        "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=I3BqB2AAAAAJ&sortby=pubdate&citation_for_view=I3BqB2AAAAAJ:9ZlFYXVOiuMC",
+        "_type": "object"
+      },
+      {
+        "_key": "3",
+        "label": "Google Scholar citation 3",
+        "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=I3BqB2AAAAAJ&sortby=pubdate&citation_for_view=I3BqB2AAAAAJ:RHpTSmoSYBkC",
+        "_type": "object"
+      },
+      {
+        "_key": "4",
+        "label": "Google Scholar citation 4",
+        "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=I3BqB2AAAAAJ&sortby=pubdate&citation_for_view=I3BqB2AAAAAJ:e5wmG9Sq2KIC",
+        "_type": "object"
+      },
+      {
+        "_key": "5",
+        "label": "Google Scholar citation 5",
+        "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=I3BqB2AAAAAJ&sortby=pubdate&citation_for_view=I3BqB2AAAAAJ:TQgYirikUcIC",
+        "_type": "object"
+      },
+      {
+        "_key": "6",
+        "label": "Google Scholar citation 6",
+        "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=I3BqB2AAAAAJ&sortby=pubdate&citation_for_view=I3BqB2AAAAAJ:IWHjjKOFINEC",
+        "_type": "object"
+      }
+    ]
+  },
+  "projects": {
+    "project-nano": {
+      "title": "Multiscale Modelling of Gas Transport in Micro- and Nanochannels",
+      "slug": "multiscale-gas-transport",
+      "discipline": "Thermal-fluid sciences and nanofluidics",
+      "methods": [
+        "Non-equilibrium molecular dynamics",
+        "Computational fluid dynamics",
+        "MD–CFD coupling"
+      ],
+      "summary": "Investigate transport behaviour when conventional continuum assumptions become inadequate and examine the exchange of information between molecular and continuum models."
+    },
+    "project-composite": {
+      "title": "Multiscale Modelling of Composite Materials",
+      "slug": "multiscale-composites",
+      "discipline": "Computational materials science and solid mechanics",
+      "methods": [
+        "Representative volume elements",
+        "Homogenization",
+        "Finite element analysis"
+      ],
+      "summary": "Explore relationships between material microstructure, effective mechanical properties and structural performance."
+    },
+    "project-optimization": {
+      "title": "Simulation-Driven Thermal and Structural Optimization",
+      "slug": "simulation-driven-optimization",
+      "discipline": "Computational engineering and design",
+      "methods": [
+        "FEA",
+        "CFD",
+        "Parametric optimization"
+      ],
+      "summary": "Evaluate engineering designs against defined performance constraints to improve thermal efficiency, structural integrity or material utilization.",
+      "order": 4
+    }
+  }
+}

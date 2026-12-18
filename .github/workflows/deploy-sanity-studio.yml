@@ -34,3 +34,4 @@ jobs:
           fi
           npx sanity deploy --url multiscale-ned-lab --yes
           node seed/client-revision.mjs --apply
+          node seed/approved-services.mjs --apply
