@@ -1,9 +1,11 @@
 {
   "settings": {
     "email": "mmslneduet@gmail.com",
-    "phone": "021 2315 9926",
-    "phoneExtension": "1261",
-    "phoneNote": "",
+    "phone": "(021) 99261261–8",
+    "phoneDial": "+922199261261",
+    "phoneLabel": "NED University main switchboard",
+    "phoneExtension": "",
+    "phoneNote": "MMSL does not have a separately listed direct extension.",
     "address": [
       "University Road, Karachi, Pakistan"
     ],
