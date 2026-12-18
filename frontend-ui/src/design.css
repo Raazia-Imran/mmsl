@@ -1323,7 +1323,7 @@ html[data-motion="off"] .publication-catalogue .publication-card { transform: no
 
 /* Readable type and controls on all screens, respecting browser font preferences. */
 :root { font-size: 100%; }
-@media (min-width: 1000px) { :root { font-size: 112.5%; } }
+
 body { line-height: 1.6; }
 p, li, label, input, textarea, select { font-size: 1rem; }
 h2 { font-size: clamp(1.85rem,3.5vw,3.3rem); }
@@ -1380,3 +1380,27 @@ h1, h2, h3, p, .tags, .publication-authors, .contact-item { overflow-wrap: anywh
 @media (max-width: 540px) { .capability-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .capability-flip { transition: none; } }
 html[data-motion="off"] .capability-flip { transition: none; }
+
+/* Keep the layout compact while maintaining readable text. */
+@media (min-width: 951px) {
+  .hero { min-height: 0; }
+  .hero-copy { padding-block: clamp(1.5rem, 3vw, 3rem); }
+  .hero-collage { max-width: 580px; justify-self: center; padding: 1.5rem 1rem; }
+  .hero h1 { font-size: clamp(2.5rem, 3.6vw, 4rem); }
+}
+.section { padding-block: clamp(1.8rem, 3.5vw, 3.5rem); }
+.project-art { height: clamp(120px, 10vw, 150px); }
+.service-card-copy { padding: 1rem 1.15rem; gap: .55rem; }
+.service-card-copy > span:not(.card-action) { font-size: 1rem; line-height: 1.45; }
+.publication-catalogue .publication-card-band { min-height: 70px; padding: .7rem 1.1rem; gap: .25rem; }
+.publication-card-band > strong { font-size: 1.5rem; }
+.publication-emblem { width: 45px; height: 45px; }
+.publication-catalogue .publication-body { padding: 1rem 1.15rem; gap: .5rem; }
+.publication-catalogue .publication-body h3 { font-size: clamp(1.15rem, 1.5vw, 1.4rem); line-height: 1.3; }
+.publication-catalogue .abstract-preview { -webkit-line-clamp: 2; line-height: 1.45; }
+.publication-catalogue .publication-actions { padding-top: .6rem; }
+.capability-face { min-height: 180px; padding: 1.15rem; }
+@media (max-width: 600px) {
+  .hero-collage { max-width: 420px; }
+  .publication-catalogue .publication-body { padding: 1rem; }
+}
