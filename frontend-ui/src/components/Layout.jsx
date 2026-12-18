@@ -158,7 +158,7 @@ export default function Layout({ settings, path, children }) {
             ) : (
               <p>{settings.emailPlaceholder}</p>
             )}
-            {settings.phone && <p>{settings.phone}{settings.phoneExtension && ` · Ext. ${settings.phoneExtension}`}</p>}
+            {settings.phone && <p>{settings.phoneLabel && `${settings.phoneLabel}: `}{settings.phone}{settings.phoneExtension && ` · Ext. ${settings.phoneExtension}`}</p>}
             <a href="/contact/">
               {copy("Contact information ")}
               <Icon name="upRight" size={14} />

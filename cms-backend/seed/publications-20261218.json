@@ -1,0 +1,55 @@
+{
+  "phone": {
+    "phone": "(021) 99261261–8",
+    "phoneDial": "+922199261261",
+    "phoneLabel": "NED University main switchboard",
+    "phoneExtension": "",
+    "phoneNote": "MMSL does not have a separately listed direct extension."
+  },
+  "papers": [
+    {
+      "_id": "publication-aeroelastic-lattice-uav",
+      "title": "Comparative aeroelastic assessment of strut, planar & TPMS lattice-core sandwich UAV wings using homogenized numerical model",
+      "authorList": ["Asaad Iqbal", "Tariq Jamil", "Haider Ali"],
+      "authors": "Asaad Iqbal, Tariq Jamil, Haider Ali",
+      "publicationType": "Journal article",
+      "year": 2027,
+      "onlineDate": "2026-10-28",
+      "journal": "Aerospace Science and Technology",
+      "publisher": "Elsevier",
+      "volume": "180",
+      "issue": "Part 8",
+      "articleNumber": "114165",
+      "doi": "10.1016/j.ast.2026.114165",
+      "url": "https://www.sciencedirect.com/science/article/pii/S127096382602540X",
+      "topics": ["Aeroelasticity", "Lattice structures", "Computational mechanics"],
+      "keywords": ["Aeroelastic flutter", "TPMS", "Strut", "Lattice", "Homogenization", "UAV", "Wing design"],
+      "researchSummary": "This study develops a homogenized numerical model to assess the mechanical and aeroelastic behaviour of sandwich UAV wings with strut, planar and triply periodic minimal surface (TPMS) lattice cores. The model links unit-cell mechanical properties to full-wing modal and flutter analyses and reproduces overall response with a reported 97% reduction in computation time. Findings indicate that topology-dependent shear and torsional stiffness influence flutter performance more strongly than relative density alone. Cross-rib cores displayed the highest flutter velocity among the evaluated configurations, and modal tracking identified coupled bending–torsion behaviour.",
+      "highlights": ["Efficient homogenized analysis of lattice-core wings.", "Comparison of strut, TPMS, honeycomb and cross-rib lattice architectures.", "Assessment of the relationship between unit-cell stiffness and aeroelastic flutter."],
+      "reviewStatus": "approved",
+      "order": 1
+    },
+    {
+      "_id": "publication-polarisable-silver",
+      "title": "Molecular simulation and performance analysis of two-point polarisable model of silver",
+      "authorList": ["Shaukat Ali Shaikh", "Tariq Jamil"],
+      "authors": "Shaukat Ali Shaikh, Tariq Jamil",
+      "publicationType": "Journal article",
+      "year": 2026,
+      "onlineDate": "2025-12-19",
+      "journal": "Molecular Physics",
+      "publisher": "Taylor & Francis",
+      "volume": "124",
+      "issue": "13",
+      "articleNumber": "e2603618",
+      "doi": "10.1080/00268976.2025.2603618",
+      "url": "https://www.tandfonline.com/doi/abs/10.1080/00268976.2025.2603618",
+      "topics": ["Molecular dynamics", "Computational materials", "Interfacial science"],
+      "keywords": ["Molecular dynamics", "Silver", "Force field", "Lennard-Jones", "Benzene"],
+      "researchSummary": "The authors introduce an all-atom, two-point polarisable silver model that represents induced electronic effects through a negatively charged virtual site connected to a positive silver atom. The approach is designed to account for ionic environments without the computational demands of quantum calculations. Validation includes lattice parameters, density, surface and interfacial energies, and mechanical properties. Nanoindentation across three crystal orientations agrees with Hertz contact theory, while benzene adsorption predictions agree with experimental observations. The model is intended for interfacial simulations with PCFF and CVFF force fields.",
+      "highlights": ["Two-point model for induced-charge effects in silver.", "Validation against structural, mechanical and interfacial properties.", "Applications to nanoindentation and organic-molecule adsorption."],
+      "reviewStatus": "approved",
+      "order": 2
+    }
+  ]
+}

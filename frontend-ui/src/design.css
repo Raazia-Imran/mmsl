@@ -1291,3 +1291,40 @@ html[data-motion="off"] :is(.abstract-shapes span, .collage-photo) { animation: 
 .citation-links { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: .7rem; padding: 0; list-style: none; }
 .citation-links a { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .85rem 1rem; border: 1px solid #dddded; border-radius: 8px; background: #fff; color: var(--navy); }
 .citation-links a:hover { border-color: var(--navy); }
+
+/* Publication catalogue: editorial cards with restrained depth and brand geometry. */
+.publication-catalogue .publication-tools { grid-template-columns: 1fr; padding: 1rem; gap: .8rem; box-shadow: 0 14px 36px #25275912; }
+.publication-catalogue .paper-filters { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.publication-catalogue .publication-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(1rem,2.2vw,2rem); perspective: 1400px; }
+.publication-catalogue .publication-card { display: flex; flex-direction: column; border-radius: 16px; box-shadow: 0 12px 30px #25275912, 0 2px 0 #dce0ee; min-width: 0; }
+.publication-card-band { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-start; flex-direction: column; justify-content: center; gap: .55rem; min-height: 106px; padding: 1.15rem 1.6rem; color: #fff; background: #292579; }
+.publication-card-band::before { content: ""; width: 150px; height: 150px; border: 1px solid #ffcf86a0; border-radius: 50%; position: absolute; right: -30px; top: -70px; z-index: -1; }
+.publication-card-band::after { content: ""; width: 180px; height: 100px; position: absolute; bottom: -53px; right: 62px; border: 1px solid #a8afff; transform: rotate(-24deg); z-index: -1; }
+.publication-card-band > span { font-size: .75rem; font-weight: 600; color: #fce3bd; letter-spacing: .04em; }
+.publication-card-band > strong { font: 700 2rem/1 var(--heading-font, Georgia, serif); }
+.publication-emblem { position: absolute; inset: 0 1.5rem 0 auto; display: grid; place-items: center; width: 62px; height: 62px; margin: auto 0; transform: rotate(-9deg); background: #ffffff14; color: #fbc56e; border: 1px solid #ffffff4d; border-radius: 12px; box-shadow: 7px 7px 0 #15124d; }
+.publication-catalogue .publication-body { padding: clamp(1.2rem,2.4vw,1.8rem); display: flex; flex-direction: column; flex: 1; gap: .8rem; }
+.publication-catalogue .publication-body h3 { font-size: clamp(1.3rem,2vw,1.65rem); margin: 0; line-height: 1.35; }
+.publication-catalogue .journal { font-size: .82rem; font-weight: 600; margin: 0; color: var(--navy); }
+.publication-catalogue .publication-authors { font-size: .87rem; margin: 0; line-height: 1.6; }
+.research-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: .2rem 0; }
+.research-tags span { display: inline-block; font-size: .72rem; background: #eef0f9; color: #292579; border: 1px solid #dde0f1; border-radius: 5px; padding: .3rem .55rem; line-height: 1.4; }
+.publication-catalogue .abstract-preview { margin: 0; font-size: .88rem; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.publication-catalogue .publication-actions { margin-top: auto; padding-top: .9rem; gap: 1rem; }
+.publication-catalogue .publication-actions .text-link, .publication-catalogue .paper-action { font-size: .85rem; color: var(--navy); font-weight: 600; }
+.publication-detail .paper-facts > div { grid-template-columns: minmax(100px, 27%) 1fr; font-size: .86rem; }
+.publication-detail .paper-facts dd { overflow-wrap: anywhere; }
+.publication-detail h3 { font-size: 1.22rem; margin-top: 1.5rem; }
+.publication-detail p, .paper-highlights { font-size: .95rem; line-height: 1.7; }
+.citation-box { padding: 1rem; border-radius: 9px; background: #f0f1fa; margin-top: 1.5rem; }
+.citation-box h3 { margin: 0 0 .5rem; }
+.citation-box p { overflow-wrap: anywhere; }
+.citation-box button { color: var(--navy); font: inherit; border: 1px solid #ccd0e5; border-radius: 6px; background: white; padding: .5rem .8rem; }
+.citation-box [role="status"] { font-size: .8rem; margin-left: .6rem; }
+.publication-detail-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) { .publication-catalogue .publication-card:hover { transform: translateY(-5px) rotateX(1.5deg); box-shadow: 0 22px 36px #25275920; } }
+html[data-motion="off"] .publication-catalogue .publication-card { transform: none; transition: none; }
+@media (max-width: 900px) { .publication-catalogue .paper-filters { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 620px) { .publication-catalogue .publication-grid { grid-template-columns: 1fr; } .publication-catalogue .paper-filters { grid-template-columns: 1fr; } }
+
+.publication-bibliography { font-size: .78rem; margin: 0; color: var(--muted); line-height: 1.45; }

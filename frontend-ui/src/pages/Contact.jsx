@@ -102,9 +102,12 @@ export default function Contact({ settings }) {
         </div>
         {settings.phone && (
           <div className="contact-item">
-            <span>{copy("Phone")}</span>
-            <p><a href={`tel:${settings.phone.replace(/[^+0-9]/g, "")}${settings.phoneExtension ? `;ext=${settings.phoneExtension.replace(/[^0-9]/g, "")}` : ""}`}>{settings.phone}{settings.phoneExtension && ` · Ext. ${settings.phoneExtension}`}</a></p>
+            <Icon name="phone" />
+            <div>
+            <h3>{settings.phoneLabel || copy("Phone")}</h3>
+            <p><a href={`tel:${(settings.phoneDial || settings.phone).replace(/[^+0-9]/g, "")}${settings.phoneExtension ? `;ext=${settings.phoneExtension.replace(/[^0-9]/g, "")}` : ""}`}>{settings.phone}{settings.phoneExtension && ` · Ext. ${settings.phoneExtension}`}</a></p>
             {settings.phoneNote && <p>{settings.phoneNote}</p>}
+            </div>
           </div>
         )}
         {settings.labHead && (

@@ -35,3 +35,4 @@ jobs:
           npx sanity deploy --url multiscale-ned-lab --yes
           node seed/client-revision.mjs --apply
           node seed/approved-services.mjs --apply
+          node seed/publications-20261218.mjs --apply

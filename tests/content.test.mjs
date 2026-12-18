@@ -143,3 +143,15 @@ test("legacy navigation links map to the new pages without duplicates", async ()
   const nav = normalizeNavigation([{ path: "/papers/", label: "Papers" }, { path: "/team/", label: "Team" }, { path: "/collaborators/", label: "Collaborators" }, {path: "/clients/", label: "Clients"}]);
   assert.deepEqual(nav.map((item) => item.path), ["/publications/", "/#collaborators"]);
 });
+
+test("publication search combines filters and DOI, topic and author fields", async () => {
+  const { filterPublications, formatCitation } = await import("../frontend-ui/src/publications.js");
+  const papers = [
+    { title: "Silver model", authorList: ["A Shaikh"], year: 2026, doi: "10.1/silver", topics: ["Molecular dynamics"], publicationType: "Journal article" },
+    { title: "Lattice wings", authorList: ["A Iqbal"], year: 2027, doi: "10.1/lattice", topics: ["Aeroelasticity"], publicationType: "Journal article" },
+  ];
+  assert.deepEqual(filterPublications(papers, { query: "shaikh silver", topic: "Molecular dynamics", year: "2026" }), [papers[0]]);
+  assert.deepEqual(filterPublications(papers, { query: "10.1/lattice", type: "Journal article" }), [papers[1]]);
+  assert.deepEqual(filterPublications(papers).map((p) => p.year), [2027, 2026]);
+  assert.match(formatCitation(papers[0]), /A Shaikh.*2026.*Silver model.*10\.1\/silver/);
+});
