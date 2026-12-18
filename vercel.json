@@ -15,7 +15,7 @@
     },
     {
       "source": "/clients.php",
-      "destination": "/collaborators/",
+      "destination": "/#collaborators",
       "permanent": true
     },
     {
@@ -25,17 +25,32 @@
     },
     {
       "source": "/papers.php",
-      "destination": "/papers/",
+      "destination": "/publications/",
       "permanent": true
     },
     {
       "source": "/clients/",
-      "destination": "/collaborators/",
+      "destination": "/#collaborators",
       "permanent": true
     },
     {
       "source": "/projects/",
       "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/papers/",
+      "destination": "/publications/",
+      "permanent": true
+    },
+    {
+      "source": "/collaborators/",
+      "destination": "/#collaborators",
+      "permanent": true
+    },
+    {
+      "source": "/team/",
+      "destination": "/about/",
       "permanent": true
     }
   ],

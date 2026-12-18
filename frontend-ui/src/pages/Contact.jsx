@@ -7,7 +7,7 @@ export default function Contact({ settings }) {
 
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
-  const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+  const accessKey = settings.contactFormAccessKey ?? import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
   async function submit(e) {
     e.preventDefault();
     if (!accessKey || status === "sending") return;
@@ -19,18 +19,20 @@ export default function Contact({ settings }) {
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
+        signal: AbortSignal.timeout(15000),
+        credentials: "omit",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
         body: JSON.stringify({
           access_key: accessKey,
-          subject: settings.title,
+          subject: fields.get("subject") || settings.title,
+          organisation: fields.get("organisation"),
           from_name: settings.title,
           name: fields.get("name"),
           email: fields.get("email"),
           message: fields.get("message"),
-          botcheck: fields.get("botcheck"),
         }),
       });
       const payload = await response.json();
@@ -40,9 +42,9 @@ export default function Contact({ settings }) {
         );
       setStatus("success");
       form.reset();
-    } catch (err) {
+    } catch {
       setStatus("error");
-      setError(err.message || copy("Something went wrong. Please try again."));
+      setError(copy("Your message could not be sent. Please try again shortly."));
     }
   }
   return (
@@ -101,7 +103,7 @@ export default function Contact({ settings }) {
         {settings.phone && (
           <div className="contact-item">
             <span>{copy("Phone")}</span>
-            <p>{settings.phone}</p>
+            <p><a href={`tel:${settings.phone.replace(/[^+0-9]/g, "")}${settings.phoneExtension ? `;ext=${settings.phoneExtension.replace(/[^0-9]/g, "")}` : ""}`}>{settings.phone}{settings.phoneExtension && ` · Ext. ${settings.phoneExtension}`}</a></p>
             {settings.phoneNote && <p>{settings.phoneNote}</p>}
           </div>
         )}
@@ -125,7 +127,7 @@ export default function Contact({ settings }) {
             </a>
           ))}
       </div>
-      <form className="contact-form" onSubmit={submit}>
+      <form className="contact-form" method="post" onSubmit={submit}>
         <span className="eyebrow">{copy("SEND AN ENQUIRY")}</span>
         <h3>{copy("What would you like to explore?")}</h3>
         <label>
@@ -139,6 +141,10 @@ export default function Contact({ settings }) {
           />
         </label>
         <label>
+          {copy("Organisation")}
+          <input name="organisation" autoComplete="organization" maxLength="120" />
+        </label>
+        <label>
           {copy("Email address")}
           <input
             name="email"
@@ -148,6 +154,10 @@ export default function Contact({ settings }) {
             maxLength="254"
             placeholder={copy("you@example.com")}
           />
+        </label>
+        <label>
+          {copy("Subject")}
+          <input name="subject" required maxLength="150" />
         </label>
         <label>
           {copy("Your message")}

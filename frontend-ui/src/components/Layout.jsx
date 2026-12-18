@@ -1,8 +1,11 @@
 import { useCopy } from "./ContentCopy.jsx";
 import React, { useEffect, useState } from "react";
-import { routeNames } from "../content.js";
 import Icon from "./Icon.jsx";
 import { safeUrl, imageUrl } from "../content.js";
+function recoverLogo(event) {
+  const image = event.currentTarget;
+  if (!image.src.endsWith("/images/lab-mark.png")) image.src = "/images/lab-mark.png";
+}
 export default function Layout({ settings, path, children }) {
   const copy = useCopy();
 
@@ -37,6 +40,7 @@ export default function Layout({ settings, path, children }) {
           <a className="brand" href="/" aria-label={`${settings.title} home`}>
             <img
               src={imageUrl(settings, "logo")}
+              onError={recoverLogo}
               width="210"
               height="90"
               alt={settings.title}
@@ -59,13 +63,14 @@ export default function Layout({ settings, path, children }) {
           </button>
           <nav
             id="main-nav"
-            className={open ? copy("nav open") : "nav"}
+            className={open ? "nav open" : "nav"}
             aria-label={copy("Main navigation")}
           >
             {settings.navigation.map((n) => (
               <a
                 key={n._key}
                 href={safeUrl(n.path) || "/"}
+                onClick={() => setOpen(false)}
                 aria-current={path === n.path ? "page" : undefined}
               >
                 {n.label}
@@ -103,6 +108,7 @@ export default function Layout({ settings, path, children }) {
             <img
               className="footer-lab-logo"
               src={imageUrl(settings, "logo")}
+              onError={recoverLogo}
               alt={settings.title}
             />
           </div>
@@ -137,12 +143,13 @@ export default function Layout({ settings, path, children }) {
             <h3>{copy("Explore")}</h3>
             <a href="/about/">{copy("About the lab")}</a>
             <a href="/services/">{copy("Research projects")}</a>
-            <a href="/papers/">{copy("Publications")}</a>
+            <a href="/publications/">{copy("Publications")}</a>
           </div>
           <div>
             <h3>{copy("Discover")}</h3>
+            <a href="/news/">{copy("News")}</a>
             <a href="/achievements/">{copy("Achievements")}</a>
-            <a href="/collaborators/">{copy("Collaborators")}</a>
+            <a href="/#collaborators">{copy("Collaborators")}</a>
           </div>
           <div>
             <h3>{copy("Get in touch")}</h3>
@@ -151,6 +158,7 @@ export default function Layout({ settings, path, children }) {
             ) : (
               <p>{settings.emailPlaceholder}</p>
             )}
+            {settings.phone && <p>{settings.phone}{settings.phoneExtension && ` · Ext. ${settings.phoneExtension}`}</p>}
             <a href="/contact/">
               {copy("Contact information ")}
               <Icon name="upRight" size={14} />

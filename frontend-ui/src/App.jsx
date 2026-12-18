@@ -11,6 +11,7 @@ import {
   routeNames,
   imageUrl,
 } from "./content.js";
+import { classifyHighlights, karachiDay } from "./events.js";
 import { cmsConfig } from "./lib/config.js";
 import useNavigation from "./hooks/useNavigation.js";
 import useReveal from "./hooks/useReveal.js";
@@ -20,6 +21,14 @@ export default function App({
 }) {
   const path = useNavigation(initialPath);
   const [data, setData] = useState(initialData);
+  const [today, setToday] = useState(initialData.asOfDate || karachiDay());
+  useEffect(() => {
+    const update = () => setToday(karachiDay());
+    update();
+    const timer = setInterval(update, 60_000);
+    return () => clearInterval(timer);
+  }, []);
+  const visibleData = { ...data, ...classifyHighlights(data.news, data.achievements, today) };
   const copy = makeCopy(data.copy);
   useReveal(path);
   useEffect(() => {
@@ -76,9 +85,9 @@ export default function App({
     <CopyProvider groups={data.copy}>
       <Layout settings={data.settings} path={path}>
         {path === "/" ? (
-          <Home data={data} />
+          <Home data={visibleData} />
         ) : paths.includes(path) ? (
-          <InnerPage path={path} data={data} />
+          <InnerPage path={path} data={visibleData} />
         ) : (
           <section className="section not-found">
             <span className="eyebrow">{copy("404 / PAGE NOT FOUND")}</span>

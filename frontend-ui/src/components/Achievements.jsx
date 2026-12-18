@@ -3,8 +3,9 @@ import React from "react";
 import Icon from "./Icon.jsx";
 import SwipeCarousel from "./SwipeCarousel.jsx";
 import { imageUrl, safeUrl } from "../content.js";
-export default function Achievements({ data, label }) {
+export default function Achievements({ data, label, emptyLabel }) {
   const copy = useCopy();
+  if (!data.length) return <p className="empty-state">{emptyLabel || copy("No achievements have been added yet.")}</p>;
   return (
     <SwipeCarousel label={label}>
       {data.map((item) => {
@@ -33,7 +34,7 @@ export default function Achievements({ data, label }) {
             <div className="news-copy">
               {!item.placeholder && (
                 <>
-                  {item.date && <time dateTime={item.date}>{item.date}</time>}
+                  {(item.startDate || item.date) && <time dateTime={item.startDate || item.date}>{item.startDate || item.date}{item.endDate && item.endDate !== item.startDate ? ` – ${item.endDate}` : ""}</time>}
                   {item.title && <h3>{item.title}</h3>}
                   {item.description && <p>{item.description}</p>}
                   {source && (

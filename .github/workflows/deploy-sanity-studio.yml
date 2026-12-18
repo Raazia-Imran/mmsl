@@ -29,8 +29,8 @@ jobs:
           SANITY_STUDIO_DATASET: production
         run: |
           if [ -z "$SANITY_AUTH_TOKEN" ]; then
-            echo "::notice::Studio deployment skipped because SANITY_AUTH_TOKEN is not configured."
-            if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then exit 1; fi
-            exit 0
+            echo "::error::Studio deployment requires SANITY_AUTH_TOKEN."
+            exit 1
           fi
           npx sanity deploy --url multiscale-ned-lab --yes
+          node seed/client-revision.mjs --apply

@@ -1,6 +1,10 @@
 /index.php / 301
 /achievements.php /achievements/ 301
-/clients.php /clients/ 301
-/projects.php /projects/ 301
-/papers.php /papers/ 301
-/resources.php /resources/ 301
+/clients.php /#collaborators 301
+/clients/ /#collaborators 301
+/collaborators/ /#collaborators 301
+/projects.php /services/ 301
+/projects/ /services/ 301
+/papers.php /publications/ 301
+/papers/ /publications/ 301
+/team/ /about/ 301

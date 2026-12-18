@@ -6,7 +6,7 @@ export function makeCopy(groups = []) {
       (group.entries || []).map((entry) => [entry.key, entry.value ?? ""]),
     ),
   );
-  return (key) => entries[key] ?? "";
+  return (key) => entries[key] ?? key;
 }
 export function CopyProvider({ groups, children }) {
   const copy = useMemo(() => makeCopy(groups), [groups]);

@@ -50,7 +50,7 @@ test("supplied source text and asset counts are retained", async () => {
   assert.equal(fallbackContent.partners.length, 6);
   assert.equal(fallbackContent.achievements.length, 4);
   assert.equal(fallbackContent.resources.length, 4);
-  assert.equal(paths.length, 9);
+  assert.equal(paths.length, 8);
 });
 test("imported document IDs are unique and require editorial review", () => {
   const all = [
@@ -90,14 +90,12 @@ test("published copy and resolved media survive the CMS boundary", () => {
     settings: { title: "Client lab", logo: photo },
     home: { heroImage: photo },
     copy,
-    team: [{ _id: "person", photo, profileUrl: "https://example.org/profile" }],
     projects: [{ _id: "project", image: photo }],
     expertise: [{ _id: "service", image: photo }],
   });
   assert.deepEqual(data.copy, copy);
   assert.deepEqual(data.settings.logo, photo);
   assert.deepEqual(data.home.heroImage, photo);
-  assert.deepEqual(data.team[0].photo, photo);
   assert.deepEqual(data.projects[0].image, photo);
   assert.deepEqual(data.expertise[0].image, photo);
 });
@@ -122,4 +120,26 @@ test("News placeholders are intentionally empty and CMS news can be cleared", ()
     normalizeContent({ settings: { title: "Client" }, news: [] }).news,
     [],
   );
+});
+
+test("event dates and overrides classify without duplicating records", async () => {
+  const { classifyHighlights, karachiDay } = await import("../frontend-ui/src/events.js");
+  const items = [
+    { _id: "past", title: "Past", startDate: "2026-12-16", endDate: "2026-12-17" },
+    { _id: "today", title: "Today", endDate: "2026-12-18" },
+    { _id: "future", title: "Future", startDate: "2026-12-20" },
+    { _id: "manual", title: "Manual", startDate: "2026-12-20", displayStatus: "achievement" },
+    { _id: "keep", title: "Keep", startDate: "2026-12-01", displayStatus: "news" },
+    { _id: "hidden", title: "Hidden", displayStatus: "hidden" },
+    { _id: "placeholder", placeholder: true },
+  ];
+  const result = classifyHighlights(items, [], "2026-12-18");
+  assert.deepEqual(result.news.map((item) => item._id).sort(), ["future", "keep", "today"]);
+  assert.deepEqual(result.achievements.map((item) => item._id).sort(), ["manual", "past"]);
+  assert.equal(karachiDay(new Date("2026-12-17T19:00:00Z")), "2026-12-18");
+});
+test("legacy navigation links map to the new pages without duplicates", async () => {
+  const { normalizeNavigation } = await import("../frontend-ui/src/site-structure.js");
+  const nav = normalizeNavigation([{ path: "/papers/", label: "Papers" }, { path: "/team/", label: "Team" }, { path: "/collaborators/", label: "Collaborators" }, {path: "/clients/", label: "Clients"}]);
+  assert.deepEqual(nav.map((item) => item.path), ["/publications/", "/#collaborators"]);
 });

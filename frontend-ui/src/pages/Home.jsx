@@ -2,21 +2,21 @@ import { useCopy } from "../components/ContentCopy.jsx";
 import React from "react";
 import Icon from "../components/Icon.jsx";
 import SectionHeading from "../components/SectionHeading.jsx";
-import ScaleExplorer from "../components/ScaleExplorer.jsx";
+import HeroCollage from "../components/HeroCollage.jsx";
+import AbstractShapes from "../components/AbstractShapes.jsx";
 import Projects from "../components/Projects.jsx";
 import Publications from "../components/Publications.jsx";
-import Resources from "../components/Resources.jsx";
 import Partners from "../components/Partners.jsx";
-import Highlights from "../components/Highlights.jsx";
-import { imageUrl } from "../content.js";
+import Achievements from "../components/Achievements.jsx";
 export default function Home({ data }) {
   const copy = useCopy();
 
-  const { home, projects, publications, resources, partners, achievements } =
+  const { home, projects, publications, partners, achievements } =
     data;
   return (
     <>
       <section className="hero">
+        <AbstractShapes />
         <div className="hero-copy">
           <span className="eyebrow">
             <i /> {home.eyebrow}
@@ -36,19 +36,13 @@ export default function Home({ data }) {
               {home.primaryActionLabel}
               <Icon name="upRight" />
             </a>
-            <a className="hero-secondary" href="/about/">
+            <a className="hero-secondary" href="/services/#expertise">
               {home.secondaryActionLabel}
               <Icon name="arrow" />
             </a>
           </div>
         </div>
-        <div className="hero-art">
-          <img
-            src={imageUrl(home, "heroImage")}
-            alt={home.heroImageAlt || ""}
-            fetchPriority="high"
-          />
-        </div>
+        <HeroCollage images={home.heroGallery} />
       </section>
 
       <section className="section introduction" id="approach">
@@ -84,7 +78,7 @@ export default function Home({ data }) {
           description={copy(
             "Research connecting computational methods with engineering applications.",
           )}
-          href="/papers/"
+          href="/publications/"
           linkLabel={copy("All publications")}
         />
         <Publications data={publications} compact />
@@ -96,9 +90,11 @@ export default function Home({ data }) {
           href="/achievements/"
           linkLabel={copy("Our achievements")}
         />
-        <Highlights achievements={achievements} news={data.news} compact />
+        <Achievements data={achievements} label={home.achievementTitle} />
+        <SectionHeading title={home.newsTitle || copy("Upcoming events")} href="/news/" linkLabel={copy("News")} />
+        <Achievements data={data.news} label={home.newsTitle || copy("Upcoming events")} emptyLabel={copy("Events will appear here when announced.")} />
       </section>
-      <section className="section collaborators-section">
+      <section className="section collaborators-section" id="collaborators">
         <SectionHeading
           label={copy("CONNECTED THROUGH COLLABORATION")}
           title={home.partnersTitle}

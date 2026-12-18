@@ -3,27 +3,26 @@ import MotionPreference from "../components/MotionPreference.jsx";
 import React from "react";
 import Projects from "../components/Projects.jsx";
 import Publications from "../components/Publications.jsx";
-import Resources from "../components/Resources.jsx";
-import Highlights from "../components/Highlights.jsx";
-import Partners from "../components/Partners.jsx";
-import ScaleExplorer from "../components/ScaleExplorer.jsx";
+import Achievements from "../components/Achievements.jsx";
+import AbstractShapes from "../components/AbstractShapes.jsx";
 import Contact from "./Contact.jsx";
 import Icon from "../components/Icon.jsx";
-import { imageUrl, safeUrl } from "../content.js";
+import { routeNames } from "../content.js";
 export default function InnerPage({ path, data }) {
   const copy = useCopy();
 
   const page = data.pageSettings?.pages?.find((p) => p.path === path);
   const [label, title, description] = page
     ? [page.kicker, page.title, page.description]
-    : [];
+    : ["", routeNames[path], ""];
   return (
     <>
       <section className="page-hero">
+        <AbstractShapes />
         <div>
           {label?.trim() && <span className="eyebrow">{label}</span>}
           <h1>
-            {title?.split("\n").map((x, i) => (
+            {(title || routeNames[path])?.split("\n").map((x, i) => (
               <React.Fragment key={i}>
                 {i > 0 && <br />}
                 {i === 1 ? <em>{x}</em> : x}
@@ -61,66 +60,16 @@ export default function InnerPage({ path, data }) {
         </>
       ) : (
         <section className="section inner-content">
-          {path === "/team/" && (
-            <div className="team-grid">
-              {data.team?.length ? (
-                data.team.map((m) => (
-                  <article key={m._id}>
-                    {imageUrl(m, "photo") && (
-                      <img
-                        className="team-photo"
-                        src={imageUrl(m, "photo")}
-                        alt={m.photoAlt || m.name}
-                        loading="lazy"
-                      />
-                    )}
-                    <h2>{m.name}</h2>
-                    <p>{m.role}</p>
-                    <p>{m.biography}</p>
-                    {safeUrl(m.profileUrl) && (
-                      <a
-                        className="text-link"
-                        href={safeUrl(m.profileUrl)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {copy("Academic profile")}
-                      </a>
-                    )}
-                  </article>
-                ))
-              ) : (
-                <div className="empty-state">
-                  <h2>{copy("Team profiles are being prepared.")}</h2>
-                  <p>
-                    {copy(
-                      "Approved names, roles, biographies and photographs will be added here.",
-                    )}
-                  </p>
-                </div>
-              )}
-            </div>
-          )}
           {path === "/services/" && (
             <Projects data={data.projects} expertise={data.expertise} />
           )}
-          {path === "/papers/" && <Publications data={data.publications} />}
+          {path === "/publications/" && <Publications data={data.publications} />}
           {path === "/achievements/" && (
-            <>
-              <p className="content-note">
-                {copy(
-                  "These supplied milestones are awaiting confirmation and supporting details from the lab.",
-                )}
-              </p>
-              <Highlights achievements={data.achievements} news={data.news} />
-            </>
+            <Achievements data={data.achievements} label={title} emptyLabel={copy("No achievements have been added yet.")} />
           )}
-          {path === "/collaborators/" && (
-            <>
-              <Partners data={data.partners} />
-            </>
+          {path === "/news/" && (
+            <Achievements data={data.news} label={title} emptyLabel={copy("Events will appear here when announced.")} />
           )}
-          {path === "/resources/" && <Resources data={data.resources} />}
           {path === "/contact/" && <Contact settings={data.settings} />}
           {path === "/privacy/" && (
             <div className="prose">
@@ -162,6 +111,7 @@ export default function InnerPage({ path, data }) {
                   "The lab’s official contact address and enquiry retention arrangements will be published after confirmation. This notice should be reviewed by the lab before the contact form is activated.",
                 )}
               </p>
+              {data.settings.email && <a href={`mailto:${data.settings.email}`}>{data.settings.email}</a>}
             </div>
           )}
         </section>

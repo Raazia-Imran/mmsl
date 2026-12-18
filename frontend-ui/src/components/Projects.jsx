@@ -40,7 +40,7 @@ export default function Projects({ data, expertise = [], compact = false }) {
       </div>
       {!compact && (
         <>
-          <h2>{copy("Expertise")}</h2>
+          <h2 id="expertise">{copy("Expertise")}</h2>
           <div className="expertise-stage">
             <div className="expertise-deck">
               {expertise.map((entry) => (

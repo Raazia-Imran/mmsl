@@ -1,0 +1,122 @@
+{
+  "settings": {
+    "email": "mmslneduet@gmail.com",
+    "phone": "021 2315 9926",
+    "phoneExtension": "1261",
+    "phoneNote": "",
+    "address": [
+      "University Road, Karachi, Pakistan"
+    ],
+    "contactFormAccessKey": "44f470a9-d58a-46e4-9730-0db9c96e0d07"
+  },
+  "home": {
+    "heroTitle": "Bridging Scales.\nAdvancing Engineering.\nDriving Innovation.",
+    "heroDescription": "Exploring complex engineering phenomena from the molecular to the macroscopic scale through computational modelling, numerical simulation and research-driven engineering design.",
+    "aboutTitle": "Engineering Across Scales",
+    "aboutParagraphs": [
+      "The Multi-Scale Modelling and Simulation Laboratory (MMSL), established within the Department of Mechanical Engineering at NED University of Engineering & Technology, is dedicated to advancing computational engineering, scientific research and simulation-driven innovation.",
+      "The laboratory integrates atomistic and continuum modelling, numerical simulation and engineering design to investigate complex physical phenomena across molecular, microscopic and macroscopic scales. It aims to translate research into practical solutions through interdisciplinary collaboration, engineering analysis and sustainable technological development."
+    ],
+    "projectTitle": "Featured Research Projects",
+    "papersTitle": "Selected Publications",
+    "achievementTitle": "Achievements",
+    "newsTitle": "News & Upcoming Events",
+    "primaryActionLabel": "Explore Our Research",
+    "secondaryActionLabel": "Discover Our Services",
+    "heroGallery": [
+      {
+        "_key": "photo-1",
+        "_type": "galleryPhoto",
+        "alt": ""
+      },
+      {
+        "_key": "photo-2",
+        "_type": "galleryPhoto",
+        "alt": ""
+      },
+      {
+        "_key": "photo-3",
+        "_type": "galleryPhoto",
+        "alt": ""
+      },
+      {
+        "_key": "photo-4",
+        "_type": "galleryPhoto",
+        "alt": ""
+      },
+      {
+        "_key": "photo-5",
+        "_type": "galleryPhoto",
+        "alt": ""
+      },
+      {
+        "_key": "photo-6",
+        "_type": "galleryPhoto",
+        "alt": ""
+      }
+    ]
+  },
+  "pages": {
+    "page-about": {
+      "title": "About MMSL",
+      "description": "Advancing engineering research through computational modelling, multiscale simulation and simulation-driven innovation at NED University of Engineering & Technology.",
+      "mission": "To advance fundamental and applied engineering research through computational modelling, numerical simulation and interdisciplinary collaboration, developing innovative solutions to complex engineering challenges.",
+      "vision": "To become a centre of excellence in multiscale modelling, computational engineering and simulation-driven innovation, contributing to scientific advancement and sustainable industrial development."
+    },
+    "page-papers": {
+      "path": "/publications/",
+      "title": "Publications",
+      "description": "Explore scholarly contributions in computational engineering, multiscale modelling, simulation and related areas of mechanical engineering research."
+    },
+    "page-achievements": {
+      "title": "Achievements",
+      "description": "Explore the laboratory’s academic achievements and research milestones."
+    },
+    "page-news": {
+      "path": "/news/",
+      "title": "News & Upcoming Events",
+      "kicker": "FROM THE LAB",
+      "description": "Discover upcoming seminars, workshops and activities at the laboratory."
+    },
+    "page-contact": {
+      "title": "Contact Us",
+      "description": "Connect with MMSL to discuss research collaborations, computational engineering projects, technical enquiries and opportunities for academic and industrial engagement."
+    }
+  },
+  "expertise": {
+    "expertise-fea": {
+      "description": "Structural, thermal and mechanical simulation to assess stresses, deformation, dynamic response and design performance."
+    },
+    "expertise-cfd": {
+      "description": "Numerical modelling of fluid flow, heat transfer and thermal-fluid systems to support engineering research and design."
+    },
+    "expertise-md": {
+      "description": "Atomistic simulation of molecular interactions, material behaviour and transport phenomena, particularly in micro- and nanoscale systems."
+    }
+  },
+  "citationLinks": [
+    "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=I3BqB2AAAAAJ&sortby=pubdate&citation_for_view=I3BqB2AAAAAJ:mB3voiENLucC",
+    "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=I3BqB2AAAAAJ&sortby=pubdate&citation_for_view=I3BqB2AAAAAJ:9ZlFYXVOiuMC",
+    "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=I3BqB2AAAAAJ&sortby=pubdate&citation_for_view=I3BqB2AAAAAJ:RHpTSmoSYBkC",
+    "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=I3BqB2AAAAAJ&sortby=pubdate&citation_for_view=I3BqB2AAAAAJ:e5wmG9Sq2KIC",
+    "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=I3BqB2AAAAAJ&sortby=pubdate&citation_for_view=I3BqB2AAAAAJ:TQgYirikUcIC",
+    "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=I3BqB2AAAAAJ&sortby=pubdate&citation_for_view=I3BqB2AAAAAJ:IWHjjKOFINEC"
+  ],
+  "copy": {
+    "Your name": "Full name",
+    "Organisation": "Organisation",
+    "Subject": "Subject",
+    "Your message": "Message",
+    "Send enquiry": "Send Enquiry",
+    "Latest news": "Upcoming events",
+    "Scope and objectives": "Engineering Across Scales",
+    "View paper": "View publication",
+    "Open paper PDF": "Open publication PDF",
+    "PAPER": "PUBLICATION",
+    "JOURNAL ARTICLE": "PUBLICATION",
+    "Events will appear here when announced.": "Events will appear here when announced.",
+    "No achievements have been added yet.": "No achievements have been added yet.",
+    "Select gallery image": "Select gallery image",
+    "The lab’s official contact address and enquiry retention arrangements will be published after confirmation. This notice should be reviewed by the lab before the contact form is activated.": "For enquiries about your information, contact the laboratory using the email below. Enquiry retention arrangements remain subject to university confirmation."
+  }
+}

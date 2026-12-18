@@ -3,10 +3,12 @@ import { renderToString } from "react-dom/server";
 import { cmsConfig } from "./lib/config.js";
 import App from "./App.jsx";
 import { paths, routeNames, fallbackContent, fetchContent } from "./content.js";
-const content = await fetchContent(
+import { karachiDay } from "./events.js";
+const data = await fetchContent(
   cmsConfig.projectId,
   cmsConfig.dataset,
 ).catch(() => fallbackContent);
+const content = { ...data, asOfDate: karachiDay() };
 export { paths, routeNames, content };
 export function render(path) {
   return renderToString(<App path={path} initialData={content} />);

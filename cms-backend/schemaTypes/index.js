@@ -1,4 +1,5 @@
 import { defineType, defineField } from "sanity";
+import { navigationPaths, routeNames } from "../../frontend-ui/src/site-structure.js";
 const text = (name, title, options = {}) =>
   defineField({ name, title, type: "string", ...options });
 const area = (name, title) =>
@@ -97,21 +98,6 @@ export const schemaTypes = [
     preview: { select: { title: "title", subtitle: "path" } },
   }),
   defineType({
-    name: "teamMember",
-    title: "Team member",
-    type: "document",
-    fields: [
-      text("name", "Full name", { validation: required }),
-      text("role", "Role"),
-      area("biography", "Biography"),
-      image("photo", "Profile photograph"),
-      text("photoAlt", "Photograph description"),
-      url("profileUrl", "Academic profile link"),
-      order,
-    ],
-    preview: { select: { title: "name", subtitle: "role", media: "photo" } },
-  }),
-  defineType({
     name: "pageSettings",
     title: "Page headings and introductions",
     type: "document",
@@ -154,6 +140,9 @@ export const schemaTypes = [
 
       text("email", "Contact email", { validation: (Rule) => Rule.email() }),
       text("phone", "Phone"),
+      text("phoneExtension", "Telephone extension", { validation: (Rule) => Rule.regex(/^[0-9]*$/) }),
+      text("contactFormAccessKey", "Web3Forms public access key", { description: "Public form identifier linked to the receiving inbox. Leave empty to disable the form.", validation: (Rule) => Rule.regex(/^[0-9a-f-]*$/i) }),
+      defineField({name: "contentRevision", type: "number", hidden: true, readOnly: true}),
       text("phoneNote", "Phone clarification"),
       text("labHead", "Lab head"),
       defineField({
@@ -184,22 +173,8 @@ export const schemaTypes = [
             fields: [
               text("label", "Label", { validation: required }),
               text("path", "Page path", {
-                validation: (Rule) =>
-                  Rule.required().custom(
-                    (v) =>
-                      [
-                        "/",
-                        "/about/",
-                        "/team/",
-                        "/privacy/",
-                        "/services/",
-                        "/papers/",
-                        "/achievements/",
-                        "/collaborators/",
-
-                        "/contact/",
-                      ].includes(v) || "Select an existing page path.",
-                  ),
+                options: { list: navigationPaths.map((path) => ({title: routeNames[path], value: path})) },
+                validation: (Rule) => Rule.required().valid(...navigationPaths),
               }),
             ],
           },
@@ -217,8 +192,16 @@ export const schemaTypes = [
       text("eyebrow", "Hero eyebrow"),
       text("heroTitle", "Hero title", { validation: required }),
       area("heroDescription", "Hero introduction"),
-      image("heroImage", "Hero image"),
-      text("heroImageAlt", "Hero image description"),
+      defineField({
+        name: "heroGallery", title: "Hero photo collage", type: "array",
+        description: "Add up to eight photographs. Empty photo slots display a white card.",
+        of: [{ name: "galleryPhoto", type: "object", fields: [
+          image("image", "Photograph"),
+          text("alt", "Image description", { validation: (Rule) => Rule.custom((value, { parent }) => !parent?.image?.asset || value?.trim() ? true : "Describe the photograph for accessibility.") }),
+        ], preview: { select: { title: "alt", media: "image" }, prepare: ({title, media}) => ({title: title || "Empty photo slot", media}) } }],
+        validation: (Rule) => Rule.max(8),
+      }),
+      text("newsTitle", "Upcoming events heading"),
 
       text("aboutTitle", "About heading"),
       defineField({
@@ -270,8 +253,8 @@ export const schemaTypes = [
     text("imageAlt", "Image description"),
     ...common,
   ]),
-  schema("publication", "Research paper", [
-    text("title", "Paper title", { validation: required }),
+  schema("publication", "Publication", [
+    text("title", "Publication title", { validation: required }),
     text("authors", "Short author line"),
     defineField({
       name: "authorList",
@@ -314,7 +297,7 @@ export const schemaTypes = [
   schema("newsItem", "News item", [
     defineField({
       name: "placeholder",
-      title: "Show as an empty card until content is ready",
+      title: "Hide unfinished placeholder",
       type: "boolean",
       initialValue: false,
     }),
@@ -327,7 +310,21 @@ export const schemaTypes = [
         ),
     }),
     area("description", "News details"),
-    defineField({ name: "date", title: "Publication date", type: "date" }),
+    defineField({ name: "date", title: "Announcement date", type: "date" }),
+    defineField({ name: "startDate", title: "Event start date", type: "date" }),
+    defineField({ name: "endDate", title: "Event end date", type: "date",
+      validation: (Rule) => Rule.custom((value, {document}) =>
+        !value || !document?.startDate || value >= document.startDate || "End date must be on or after the start date.") }),
+    text("displayStatus", "Website placement", {
+      initialValue: "auto",
+      description: "Automatic moves the event to Achievements after its last day in Karachi time. Use the override to keep it in News, mark completed or hide.",
+      options: { list: [
+        { title: "Automatic (by date)", value: "auto" },
+        { title: "Keep in News", value: "news" },
+        { title: "Move to Achievements", value: "achievement" },
+        { title: "Hide from website", value: "hidden" },
+      ] },
+    }),
     image("cover", "News cover image"),
     text("coverAlt", "Cover image description"),
     url("storyUrl", "Full story link"),

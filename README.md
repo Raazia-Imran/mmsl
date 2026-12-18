@@ -10,7 +10,7 @@
 
 A research lab website built with **React, Vite and Sanity**, with static HTML for each route and interactive navigation, scientific visuals, publication search and Lab Highlights. Vercel hosts the frontend; Sanity hosts the content and editor.
 
-> **Status: client review, not final launch.** Mission and Vision, publication details, contact information, media permissions and the client hosting/domain arrangement remain pending. Conceptual artwork is illustrative and must not be presented as measured research output.
+> **Status: client review, not final launch.** Publication metadata, gallery photos, media permissions and the client hosting/domain arrangement remain pending. Conceptual artwork is illustrative and must not be presented as measured research output.
 
 ## Explore the website
 
@@ -19,14 +19,14 @@ A research lab website built with **React, Vite and Sanity**, with static HTML f
 | Home | `/` | Lab introduction, research and featured content |
 | About | `/about/` | Scope, Mission and Vision |
 | Services | `/services/` | Research projects and FEA, CFD and MD expertise |
-| Research Papers | `/papers/` | Searchable publications and detail dialogs |
-| Lab Highlights | `/achievements/` | Separate Achievements and News carousels |
-| Collaborators | `/collaborators/` | Approved organization logos and links |
-| Team | `/team/` | CMS-managed people and profiles |
+| Publications | `/publications/` | Searchable publications and detail dialogs |
+| News | `/news/` | Upcoming and current events |
+| Achievements | `/achievements/` | Milestones and completed events |
+| Collaborators | `/#collaborators` | Home-page logo carousel |
 | Contact | `/contact/` | Contact information and optional enquiry form |
 | Privacy | `/privacy/` | Editable information-handling notice |
 
-There are **nine routes plus a 404 page**. Resources records are retained in Sanity, but `/resources/` is not a current route. Legacy PHP, Projects and Clients redirects are defined in `vercel.json`.
+There are **eight routes plus a 404 page**. Resources records are retained in Sanity, but `/resources/` is not a current route. Legacy PHP, Projects and Clients redirects are defined in `vercel.json`.
 
 ## Start developing
 
@@ -46,7 +46,7 @@ npm run preview      # Preview the frontend build
 npm run studio:build # Compile the Studio
 ```
 
-Available validation commands are `npm test` and `node scripts/check-build.mjs` after a build. See the existing CI workflow for required checks. Editing documentation does not require changing application code or dependencies.
+Available validation commands are `npm audit --audit-level=low`, `npm test` and `node scripts/check-build.mjs` after a build. See the existing CI workflow for required checks. Editing documentation does not require changing application code or dependencies.
 
 ## How content reaches the website
 
@@ -60,7 +60,7 @@ Sanity published content feeds the browser and build-time prerendering. Browser 
 | Studio | https://multiscale-ned-lab.sanity.studio/ |
 | Studio application ID | `be7c9nq12qsxff1zgzisoo1y` |
 
-Content images, labels, page introductions, projects, expertise, papers, people, highlights and collaborators are editable in Studio. **Client content review is a review label; it does not hide a published item.** Empty News cards are placeholders, not announcements.
+Content images, labels, page introductions, projects, expertise, papers, people, highlights and collaborators are editable in Studio. **Client content review is a review label; it does not hide a published item.** Unfinished News placeholders are hidden. News events move to Achievements after the end date in Asia/Karachi time, with a manual placement override. The home collage is editable in Home.
 
 ### Environment configuration
 
@@ -98,7 +98,7 @@ The original PHP website is reference material, not the runtime. Older docs ment
 
 ## Deployment and ownership
 
-Vercel uses repository root `/`, install `npm ci`, build `npm run build`, output `dist`, Node **24.x**. Review URL: https://multiscale-lab.vercel.app/ . Review indexing is disabled. The form stays inactive without its access key.
+Vercel uses repository root `/`, install `npm ci`, build `npm run build`, output `dist`, Node **24.x**. Review URL: https://multiscale-lab.vercel.app/ . Review indexing is disabled. The form uses the public Web3Forms access key in Global Site Settings, with the environment variable available as a fallback. Never store Sanity credentials in public content.
 
 Keep Sanity project `4isekt9n`; **do not create or delete a replacement project**. GitHub and Vercel ownership do not transfer Sanity memberships or form ownership. Client Vercel transfer, domain setup and Search Console ownership remain separate handover tasks. Do not assume Search Console is configured because metadata exists.
 
@@ -116,3 +116,7 @@ Keep Sanity project `4isekt9n`; **do not create or delete a replacement project*
 ## Project documents
 
 [Open the handover, client guides and source materials](documents/README.md). Editable guides and PDFs are kept here so the local handover folder can stay small.
+
+### Client revision (18 December 2026)
+
+The Studio deploy workflow runs the one-time, revision-checked client-content update after deployment using its existing Sanity authorization. It preserves existing project and publication records, creates citation-only drafts for the six unverified links, and retires the standalone Team and Collaborators page documents. An editor can preview the migration with `cd cms-backend && node seed/client-revision.mjs` using authenticated Sanity CLI access. Add `--apply` only when ready to publish the requested content. A missing authorization token causes an explicit deployment error. The frontend supports the previous CMS snapshot until the migration completes.

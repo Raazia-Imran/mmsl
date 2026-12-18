@@ -16,13 +16,13 @@ export default function useNavigation(initialPath) {
         flushSync(() => setPath(next));
         if (moveFocus) document.getElementById("main")?.focus({ preventScroll: true });
         const anchor = hash && document.getElementById(hash.slice(1));
-        if (anchor) anchor.scrollIntoView({ behavior: "instant" });
+        if (anchor) anchor.scrollIntoView({ behavior: allowMotion ? "smooth" : "instant" });
         else window.scrollTo({ top: 0, behavior: "instant" });
       };
 
       const allowMotion = document.documentElement.dataset.motion !== "off" &&
         !matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (document.startViewTransition && allowMotion) {
+      if (document.startViewTransition && allowMotion && !hash) {
         transition = document.startViewTransition(commit);
       } else {
         commit();
