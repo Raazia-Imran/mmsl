@@ -155,3 +155,8 @@ test("publication search combines filters and DOI, topic and author fields", asy
   assert.deepEqual(filterPublications(papers).map((p) => p.year), [2027, 2026]);
   assert.match(formatCitation(papers[0]), /A Shaikh.*2026.*Silver model.*10\.1\/silver/);
 });
+
+test("fallback uses the confirmed MMSL telephone extension", () => {
+  assert.equal(fallbackContent.settings.phoneDial, "+922199261261");
+  assert.equal(fallbackContent.settings.phoneExtension, "2315");
+});

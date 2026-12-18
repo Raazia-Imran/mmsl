@@ -1,5 +1,4 @@
-import { readFile, access, readdir } from "node:fs/promises";
-import path from "node:path";
+import { readFile, access } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { paths } from "../frontend-ui/src/content.js";
 for (const p of paths) {
@@ -7,6 +6,7 @@ for (const p of paths) {
     p === "/" ? "dist/index.html" : `dist${p}index.html`,
     "utf8",
   );
+  assert.equal([...html.matchAll(/<title>[^<]+<\/title>/g)].length, 1, `Expected one document title: ${p}`);
   assert.ok(/<h1[ >]/.test(html), `No prerendered heading: ${p}`);
   assert.ok(html.includes("<nav "));
   assert.ok(!html.includes("<!--app-html-->"));
